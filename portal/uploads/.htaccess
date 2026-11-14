@@ -1,0 +1,7 @@
+# Serve uploaded videos only, never run code from here
+Options -Indexes
+<FilesMatch "\.(php|phtml|php[0-9]|phar|pl|py|cgi|sh|html?|svg|js)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>

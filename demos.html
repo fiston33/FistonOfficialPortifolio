@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Center — Fiston Byiringiro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#0b0d10;--bg2:#12151a;--card:#161a20;--card2:#1c2129;--line:#262c36;--ink:#eef1f4;--mute:#8b95a3;--acc:#c6f432;--acc2:#5ee6c9;--accInk:#0b0d10;--r:16px;--ok:#3ddc97;--warn:#f7b733;--bad:#ff6b6b;--info:#6aa8ff}
+html[data-theme="light"]{--bg:#f6f5f0;--bg2:#ecebe4;--card:#fff;--card2:#f4f3ee;--line:#dcdad1;--ink:#121417;--mute:#5c636d;--acc:#3a5a00;--acc2:#0c7a66;--accInk:#f6f5f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;min-height:100vh}
+h1,h2,h3,h4{font-family:'Syne',sans-serif;letter-spacing:-.02em;line-height:1.1}
+a{color:var(--acc2)}
+button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.mute{color:var(--mute)}.small{font-size:13px}.mono{font-family:'JetBrains Mono',monospace}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.grow{flex:1}.hide{display:none!important}
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.logo{font-family:'Syne';font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}.logo span{color:var(--acc)}
+.logo small{font:500 11px 'JetBrains Mono';color:var(--mute);margin-left:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 18px;border-radius:999px;border:1px solid transparent;font-weight:700;font-size:14px;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s;text-decoration:none;color:var(--ink);background:none;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri{background:var(--acc);color:var(--accInk)}.btn.pri:hover{box-shadow:0 10px 26px -10px var(--acc)}
+.btn.ghost{background:var(--card);border-color:var(--line)}
+.btn.sm{padding:6px 12px;font-size:12.5px}.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center}
+input,select,textarea{width:100%;padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14.5px 'DM Sans';outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+textarea{resize:vertical;min-height:80px}
+label{display:grid;gap:5px;font-size:13px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.pad{padding:18px}.pad2{padding:24px}
+.eyebrow{font:600 11.5px 'JetBrains Mono';color:var(--acc);letter-spacing:.08em;text-transform:uppercase}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:13.5px;color:var(--mute);transition:all .15s}
+.chip:hover{color:var(--ink);border-color:var(--mute)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--accInk);font-weight:700}
+.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.badge{display:inline-block;font:600 10.5px 'JetBrains Mono';padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);text-transform:uppercase;letter-spacing:.04em}
+.badge.cms{background:color-mix(in srgb,var(--acc2) 16%,transparent);color:var(--acc2)}
+.st{font:600 11px 'JetBrains Mono';padding:3px 9px;border-radius:999px;white-space:nowrap}
+.st-ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.st-warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.st-bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.st-info{background:color-mix(in srgb,var(--info) 16%,transparent);color:var(--info)}
+
+/* hub */
+.hub-hero{padding:56px 0 30px;display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:end}
+.hub-hero h1{font-size:clamp(40px,6vw,72px)}.hub-hero h1 em{font-style:normal;color:var(--acc)}
+.hub-hero p{color:var(--mute);font-size:17px;margin-top:14px;max-width:560px}
+.hub-tools{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 22px;align-items:center}
+.hub-tools input{max-width:280px}
+.hub-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-bottom:60px}
+.dcard{padding:20px;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:transform .2s,border-color .2s;text-decoration:none;color:var(--ink)}
+.dcard:hover{transform:translateY(-4px);border-color:var(--acc)}
+.dcard .emo{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px}
+.dcard h3{font-size:17px}.dcard p{color:var(--mute);font-size:13.5px;flex:1}
+.dcard .go{font-weight:700;font-size:13px;color:var(--acc)}
+.sec-title{font-size:26px;margin:16px 0 14px;grid-column:1/-1;display:flex;gap:10px;align-items:center}
+
+/* demo frame */
+.dhead{border-bottom:1px solid var(--line);background:var(--bg2)}
+.dhead .wrap{display:flex;gap:14px;align-items:center;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.dhead h2{font-size:22px}
+.dtabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.dtabs button{border:0;background:none;padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:600;font-size:13.5px;color:var(--mute)}
+.dtabs button.on{background:var(--acc);color:var(--accInk)}
+.brandbar{padding:26px 0 8px}
+.brandbar .bname{font-size:clamp(28px,4vw,42px)}
+.brandbar p{color:var(--mute)}
+.demo-note{font-size:12px;color:var(--mute);border:1px dashed var(--line);border-radius:10px;padding:6px 10px;display:inline-block}
+.layout{display:grid;grid-template-columns:1fr 360px;gap:18px;padding:18px 0 70px;align-items:start}
+.aside{position:sticky;top:78px;display:grid;gap:14px}
+.step{margin-bottom:18px}
+.step>h4{font-family:'DM Sans';font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.step>h4 i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--acc);color:var(--accInk);display:grid;place-items:center;font-size:12px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.item{padding:14px;cursor:pointer;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:left;display:grid;gap:4px;transition:border-color .15s,transform .15s}
+.item:hover{transform:translateY(-2px)}
+.item.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset;background:color-mix(in srgb,var(--acc) 7%,var(--card))}
+.item .ph{height:84px;border-radius:10px;display:grid;place-items:center;font-size:36px;margin-bottom:6px}
+.item b{font-size:15px}.item small{color:var(--mute);font-size:12.5px}
+.item .price{font-weight:700;color:var(--acc)}
+.sum{padding:18px;display:grid;gap:10px}
+.sum h3{font-size:18px}
+.line{display:flex;justify-content:space-between;gap:10px;font-size:14px}.line span:first-child{color:var(--mute)}
+.total{display:flex;justify-content:space-between;font-family:'Syne';font-size:22px;border-top:1px solid var(--line);padding-top:12px}
+.fields{display:grid;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dates{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.date{min-width:62px;padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:center;flex:none}
+.date b{display:block;font-size:20px;font-family:'Syne'}.date small{font-size:11px;color:var(--mute);text-transform:uppercase}
+.date.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}.date.on small{color:var(--accInk)}
+.date:disabled{opacity:.3;cursor:not-allowed}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+.times .chip{text-align:center;padding:9px 6px}
+.times .chip small{display:block;font-size:10.5px;opacity:.8}
+/* calendar */
+.cals{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cal h5{font:700 15px 'DM Sans';text-align:center;margin-bottom:8px}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal .dow{font-size:11px;color:var(--mute);text-align:center;padding:4px 0}
+.cal button{aspect-ratio:1;border:0;border-radius:9px;background:var(--bg2);cursor:pointer;font-size:13.5px;position:relative}
+.cal button:hover:not(:disabled){outline:1px solid var(--acc)}
+.cal button:disabled{opacity:.28;cursor:not-allowed}
+.cal button.booked{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--bad) 25%,transparent) 0 4px,transparent 4px 8px);opacity:.6;cursor:not-allowed;text-decoration:line-through}
+.cal button.in{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.cal button.edge{background:var(--acc);color:var(--accInk);font-weight:700}
+.cal button.today::after{content:"";position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--acc2)}
+.cal .nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-2px}
+/* seats */
+.screen{height:8px;border-radius:50%/0 0 100% 100%;background:linear-gradient(var(--acc2),transparent);margin:0 auto 4px;width:70%;opacity:.7}
+.seatwrap{overflow-x:auto;padding:10px 0}
+.seats{display:grid;gap:6px;justify-content:center}
+.seat{width:30px;height:28px;border-radius:7px 7px 4px 4px;border:0;background:var(--card2);outline:1px solid var(--line);cursor:pointer;font-size:9.5px;color:var(--mute)}
+.seat:hover:not(:disabled){outline-color:var(--acc)}
+.seat.vip{outline-color:var(--warn)}
+.seat.on{background:var(--acc);color:var(--accInk);outline-color:var(--acc)}
+.seat:disabled{background:color-mix(in srgb,var(--bad) 30%,var(--card2));cursor:not-allowed;opacity:.55}
+.seat.gap{visibility:hidden}
+.busfront{text-align:center;font-size:12px;color:var(--mute);border:1px dashed var(--line);border-radius:10px;padding:4px;margin:0 auto 8px;width:180px}
+/* floor */
+.floor{position:relative;height:420px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.floor .lbl{position:absolute;font:600 11px 'JetBrains Mono';color:var(--mute);text-transform:uppercase}
+.tbl{position:absolute;display:grid;place-items:center;font-weight:700;font-size:12.5px;cursor:pointer;border:2px solid var(--line);background:var(--card);transition:transform .15s;line-height:1.1;text-align:center}
+.tbl small{display:block;font-weight:500;font-size:10.5px;color:var(--mute)}
+.tbl.round{border-radius:50%}.tbl.rect{border-radius:12px}
+.tbl.free{border-color:var(--ok)}.tbl.free:hover{transform:scale(1.06)}
+.tbl.taken{background:color-mix(in srgb,var(--bad) 22%,var(--card));border-color:var(--bad);cursor:not-allowed;opacity:.7}
+.tbl.small{opacity:.35;cursor:not-allowed}
+.tbl.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}.tbl.on small{color:var(--accInk)}
+/* map */
+.map{width:100%;height:300px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.stepper div{height:6px;border-radius:9px;background:var(--line);transition:background .4s}
+.stepper div.on{background:var(--acc)}
+/* events calendar */
+.mcal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.mcal .dow{font-size:11px;color:var(--mute);text-align:center;padding:4px}
+.mday{min-height:92px;border-radius:10px;background:var(--bg2);padding:6px;font-size:12px;display:flex;flex-direction:column;gap:3px}
+.mday.out{opacity:.35}.mday.today{outline:1px solid var(--acc2)}
+.mday .n{color:var(--mute);font-weight:700}
+.evp{font-size:11px;padding:2px 6px;border-radius:6px;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--ink);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;text-align:left}
+.evp:hover{background:var(--acc);color:var(--accInk)}
+/* admin */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stat{padding:16px}.stat b{font-family:'Syne';font-size:28px;display:block;line-height:1.1}.stat span{color:var(--mute);font-size:12.5px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--mute);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+td select{padding:6px 8px;font-size:12.5px;width:auto}
+tr:hover td{background:color-mix(in srgb,var(--card2) 60%,transparent)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:120px;padding-top:10px}
+.bars div{flex:1;background:linear-gradient(var(--acc),color-mix(in srgb,var(--acc) 30%,transparent));border-radius:6px 6px 2px 2px;position:relative;min-height:3px}
+.bars div span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:10.5px;color:var(--mute)}
+.bars div em{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:10.5px;font-style:normal;color:var(--ink)}
+/* listings */
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.lcard{overflow:hidden;cursor:pointer;transition:transform .2s}.lcard:hover{transform:translateY(-3px)}
+.lcard .ph{height:150px;display:grid;place-items:center;font-size:56px;position:relative}
+.lcard .ph .badge{position:absolute;top:10px;left:10px;background:var(--warn);color:#111}
+.lcard .b{padding:14px;display:grid;gap:4px}
+.lcard .pr{font-family:'Syne';font-size:20px;color:var(--acc)}
+.specs{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.filters{display:grid;gap:12px}
+/* menu */
+.menu-page{border-radius:22px;padding:34px;min-height:500px}
+.menu-page h2{font-size:42px;text-align:center}
+.menu-cat{margin-top:26px}.menu-cat h3{font-size:22px;border-bottom:1px solid currentColor;padding-bottom:6px;margin-bottom:10px;opacity:.95}
+.mi{display:flex;gap:10px;padding:8px 0;align-items:baseline}
+.mi .dots{flex:1;border-bottom:1px dotted currentColor;opacity:.35;transform:translateY(-4px)}
+.mi .d{font-size:13px;opacity:.7;display:block}
+.theme-classic{background:#f7f0e1;color:#3b2a1a;font-family:Georgia,serif}.theme-classic h2,.theme-classic h3{font-family:Georgia,serif;letter-spacing:0}
+.theme-dark{background:#0f1115;color:#f1e6c8;border:1px solid #2a2d33}.theme-dark h3{color:#d4af37}
+.theme-fresh{background:#eef7ee;color:#1d3b23}.theme-fresh h3{color:#2f7d32}
+/* blog */
+.post-card{padding:22px;cursor:pointer;transition:border-color .2s}.post-card:hover{border-color:var(--acc)}
+.post-card h3{font-size:22px;margin:8px 0}
+.article{max-width:740px;margin:0 auto}
+.article h1{font-size:clamp(30px,4vw,46px);margin:10px 0 14px}
+.article .body{font-size:17px;line-height:1.8;white-space:pre-wrap}
+.ai{background:linear-gradient(135deg,color-mix(in srgb,var(--acc2) 20%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--acc2) 40%,var(--line))}
+.ai .btn.pri{background:var(--acc2)}
+/* misc */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.62);backdrop-filter:blur(5px);display:grid;place-items:center;padding:18px}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:22px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:28px;position:relative;animation:pop .22s ease}
+.modal.wide .box{max-width:820px}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.modal .x{position:absolute;top:14px;right:14px}
+.okmark{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#06210f;display:grid;place-items:center;font-size:30px;margin-bottom:12px}
+.ticket{border:1px dashed var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin-top:14px;background:var(--bg2)}
+.qr{background:#fff;padding:8px;border-radius:10px;width:116px;height:116px;display:grid;place-items:center;color:#111;font:700 11px 'JetBrains Mono';text-align:center}
+.qr img,.qr canvas{width:100px!important;height:100px!important}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;z-index:200;animation:pop .2s}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.stepper-qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.stepper-qty button{width:34px;height:34px;border:0;background:var(--card2);cursor:pointer;font-size:16px}
+.stepper-qty span{min-width:36px;text-align:center;font-weight:700}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.foot{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:13px}
+@media (max-width:1050px){.hub-grid{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:1fr}.aside{position:static}}
+@media (max-width:760px){.hub-grid{grid-template-columns:repeat(2,1fr)}.hub-hero{grid-template-columns:1fr}.cals{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.mday{min-height:64px}.evp{font-size:9.5px}.floor{height:380px}}
+@media (max-width:480px){.hub-grid{grid-template-columns:1fr}.menu-page{padding:20px}.menu-page h2{font-size:30px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#">fiston<span>.</span>dev <small>demo center</small></a>
+  <div class="grow"></div>
+  <a class="btn ghost sm" id="portfolioLink" href="index.html">← Portfolio</a>
+  <a class="btn sm" style="background:#25D366;color:#fff" href="https://wa.me/250791886292?text=Hi%20Fiston%2C%20I%20saw%20your%20demos%20and%20I%27m%20interested%20in%20a%20system" target="_blank" rel="noopener">💬 Order this system</a>
+  <button class="iconbtn" id="themeBtn" aria-label="Toggle theme">☀</button>
+</div></header>
+<div id="app"></div>
+<footer class="foot"><div class="wrap row between"><span>© <span id="yr"></span> Fiston Byiringiro · Demos use sample data and reset when you reload.</span><span class="mono">PHP · MySQL · JS</span></div></footer>
+<script>
+/* ================= CORE ================= */
+const CUR='$';
+const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>CUR+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:2});
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pdate=s=>new Date(s+'T00:00:00');
+const fmtD=s=>pdate(s).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+const diffDays=(a,b)=>Math.round((pdate(b)-pdate(a))/864e5);
+const t2m=t=>{const[h,m]=t.split(':').map(Number);return h*60+m}, m2t=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+let SEED=7;const rnd=()=>{SEED=(SEED*16807)%2147483647;return(SEED-1)/2147483646};
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const mkRef=p=>(p||'BK')+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+const GRAD=['#2b5876,#4e4376','#614385,#516395','#1d976c,#93f9b9','#ee9ca7,#ffdde1','#f7971e,#ffd200','#00c6ff,#0072ff','#c94b4b,#4b134f','#134e5e,#71b280','#ff512f,#dd2476','#4568dc,#b06ab3','#3a6186,#89253e','#56ab2f,#a8e063'];
+const grad=s=>'linear-gradient(135deg,'+GRAD[hash(s)%GRAD.length]+')';
+const NAMES=['Aline Uwase','Jean Claude M.','Divine Ingabire','Eric Niyonzima','Grace Mukamana','Patrick Habimana','Sandrine Iradukunda','Kevin Mugisha','Olivia Keza','Samuel Nshuti','Chloé Umutoni','Brian Kamanzi','Esther Ishimwe','David Manzi','Fiona Uwimana','Yves Ndayisaba'];
+const phoneOf=n=>'+250 78'+(hash(n)%10)+' '+(100+hash(n+'a')%900)+' '+(100+hash(n+'b')%900);
+
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2400)}
+function modal(html,wide){const m=document.createElement('div');m.className='modal'+(wide?' wide':'');m.innerHTML=`<div class="box"><button class="iconbtn x" aria-label="Close">✕</button>${html}</div>`;
+  m.onclick=e=>{if(e.target===m||e.target.closest('.x'))m.remove()};document.body.append(m);return m}
+function qr(el,text){if(window.QRCode){el.innerHTML='';try{new QRCode(el,{text,width:100,height:100,correctLevel:QRCode.CorrectLevel.M});return}catch(e){}}el.textContent=text}
+function qty(id,val,min=0,max=99){return `<span class="stepper-qty" data-q="${id}" data-min="${min}" data-max="${max}"><button type="button" data-d="-1">−</button><span>${val}</span><button type="button" data-d="1">+</button></span>`}
+function bindQty(root,fn){root.addEventListener('click',e=>{const b=e.target.closest('.stepper-qty button');if(!b)return;const w=b.parentElement;const v=Math.min(+w.dataset.max,Math.max(+w.dataset.min,+w.children[1].textContent+ +b.dataset.d));w.children[1].textContent=v;fn(w.dataset.q,v)})}
+function custFields(extra=''){return `<div class="fields"><div class="two"><label>Full name<input name="cname" placeholder="Your name"></label><label>Phone / WhatsApp<input name="cphone" placeholder="+250 7xx xxx xxx"></label></div><label>Email<input name="cemail" type="email" placeholder="you@email.com"></label>${extra}</div>`}
+function readCust(root){const n=$('[name=cname]',root).value.trim(),p=$('[name=cphone]',root).value.trim(),e=$('[name=cemail]',root).value.trim();
+  if(n.length<2){toast('Please enter your name');$('[name=cname]',root).focus();return null}
+  if(!/^[+0-9 ()-]{7,}$/.test(p)){toast('Please enter a valid phone number');$('[name=cphone]',root).focus();return null}
+  return{name:n,phone:p,email:e}}
+function dateStrip(days,sel,closed=[]){let h='';for(let i=0;i<days;i++){const d=addDays(today(),i),k=ymd(d),c=closed.includes(d.getDay());
+  h+=`<button type="button" class="date ${k===sel?'on':''}" data-date="${k}" ${c?'disabled title="Closed"':''}><small>${d.toLocaleDateString(undefined,{weekday:'short'})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString(undefined,{month:'short'})}</small></button>`}return `<div class="dates">${h}</div>`}
+function firstOpen(closed=[]){for(let i=0;i<14;i++){const d=addDays(today(),i);if(!closed.includes(d.getDay()))return ymd(d)}return ymd(today())}
+
+/* ---------- state ---------- */
+const STORE={};
+function st(d){if(!STORE[d.id]){SEED=hash(d.id)%2147483646+1;STORE[d.id]={bookings:[],...(ENG[d.engine].init?ENG[d.engine].init(d):{})};if(ENG[d.engine].seed)ENG[d.engine].seed(d,STORE[d.id])}return STORE[d.id]}
+function addBooking(d,b){const s=st(d);b.ref=b.ref||mkRef(d.prefix);b.created=Date.now();b.status=b.status||(d.approval?'Pending':(ENG[d.engine].statuses||STAT)[0]);s.bookings.unshift(b);return b}
+const STAT=['Confirmed','Pending','Completed','Cancelled'];
+const stCls=s=>/confirm|deliver|complete|paid|approved|active|check|published|sold|won|quoted/i.test(s)?'st-ok':/pend|new|placed|prepar|review|draft|out for|on trip|assigned/i.test(s)?'st-warn':/cancel|reject|no-show|expired/i.test(s)?'st-bad':'st-info';
+const active=b=>!/cancel|reject/i.test(b.status);
+
+/* ---------- router ---------- */
+let CUR_DEMO=null,TAB='site',HUBF='all',HUBQ='';
+function route(){const id=location.hash.slice(1);const d=DEMOS.find(x=>x.id===id);CUR_DEMO=d||null;TAB='site';render();window.scrollTo(0,0)}
+function render(){const app=$('#app');if(!CUR_DEMO){app.innerHTML=hubHTML();bindHub();return}renderDemo()}
+window.addEventListener('hashchange',route);
+
+function hubHTML(){
+  const list=DEMOS.filter(d=>(HUBF==='all'||d.cat===HUBF)&&(!HUBQ||(d.name+' '+d.tag).toLowerCase().includes(HUBQ)));
+  const sec=(cat,title,emo)=>{const l=list.filter(d=>d.cat===cat);if(!l.length)return'';return `<h2 class="sec-title">${emo} ${title} <span class="badge ${cat==='cms'?'cms':''}">${l.length}</span></h2>`+l.map(d=>`<a class="card dcard" href="#${d.id}"><div class="emo" style="background:${grad(d.id)}">${d.emoji}</div><span class="badge ${d.cat==='cms'?'cms':''}" style="align-self:flex-start">${d.cat==='cms'?'CMS':'Booking'}</span><h3>${esc(d.name)}</h3><p>${esc(d.tag)}</p><span class="go">Open live demo →</span></a>`).join('')};
+  return `<div class="wrap"><section class="hub-hero"><div><div class="eyebrow">Live demos · ${DEMOS.length} systems</div><h1>Try every system <em>before</em> you buy.</h1><p>Each demo has a working customer website and an admin dashboard. Book, order, post and manage, all with sample data you can play with.</p></div>
+  <div class="card pad2"><div class="row"><span style="font-size:30px">💡</span><div><b>How to try a demo</b><div class="mute small">1. Use the <b>Customer site</b> tab to make a booking or order.<br>2. Switch to <b>Admin dashboard</b> to see it arrive and manage it.</div></div></div></div></section>
+  <div class="hub-tools"><button class="chip ${HUBF==='all'?'on':''}" data-hf="all">All (${DEMOS.length})</button><button class="chip ${HUBF==='book'?'on':''}" data-hf="book">📅 Booking (${DEMOS.filter(d=>d.cat==='book').length})</button><button class="chip ${HUBF==='cms'?'on':''}" data-hf="cms">🧩 Content Management (${DEMOS.filter(d=>d.cat==='cms').length})</button><div class="grow"></div><input id="hq" placeholder="🔍 Search demos…" value="${esc(HUBQ)}"></div>
+  <div class="hub-grid">${sec('book','Booking Systems','📅')}${sec('cms','Content Management','🧩')}${list.length?'':'<div class="empty" style="grid-column:1/-1">No demo matches your search.</div>'}</div></div>`}
+function bindHub(){$$('[data-hf]').forEach(b=>b.onclick=()=>{HUBF=b.dataset.hf;render()});const q=$('#hq');q.oninput=()=>{HUBQ=q.value.toLowerCase();const p=q.selectionStart;render();const n=$('#hq');n.focus();n.setSelectionRange(p,p)}}
+
+function renderDemo(){
+  const d=CUR_DEMO,E=ENG[d.engine];st(d);
+  $('#app').innerHTML=`<div class="dhead"><div class="wrap"><a class="btn ghost sm" href="#">← All demos</a><span style="font-size:26px">${d.emoji}</span><div><h2>${esc(d.name)}</h2><div class="small mute">${esc(d.tag)}</div></div><div class="grow"></div>
+    <div class="dtabs"><button data-tab="site" class="${TAB==='site'?'on':''}">🌐 Customer site</button><button data-tab="admin" class="${TAB==='admin'?'on':''}">⚙ Admin dashboard${pendingCount(d)?` <span class="st st-warn">${pendingCount(d)}</span>`:''}</button></div>
+    <button class="btn ghost sm" id="resetBtn" title="Reset sample data">↺ Reset</button></div></div>
+    <div class="wrap" id="view"></div>`;
+  $$('[data-tab]').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;renderDemo()});
+  $('#resetBtn').onclick=()=>{delete STORE[d.id];toast('Demo reset to sample data');renderDemo()};
+  const v=$('#view');
+  if(TAB==='site'){v.innerHTML=`<div class="brandbar"><div class="eyebrow">${esc(d.brandTag||'Book online')}</div><h1 class="bname">${esc(d.brand)}</h1><p>${esc(d.brandSub||'')}</p></div>`;const box=document.createElement('div');v.append(box);E.site(d,box)}
+  else{(E.admin||adminGeneric)(d,v)}
+}
+function pendingCount(d){return st(d).bookings.filter(b=>/pend|new|placed/i.test(b.status)).length}
+function goAdmin(){TAB='admin';renderDemo();window.scrollTo(0,0)}
+
+/* ---------- generic admin ---------- */
+function adminGeneric(d,v,opts={}){
+  const s=st(d),E=ENG[d.engine],statuses=E.statuses||STAT,label=opts.label||E.label||'Bookings';
+  let q='',f='all';
+  const draw=()=>{
+    const all=s.bookings, act=all.filter(active), rev=act.reduce((a,b)=>a+(+b.total||0),0);
+    const tk=ymd(today()), todayN=all.filter(b=>b.date===tk&&active(b)).length;
+    const rows=all.filter(b=>(f==='all'||b.status===f)&&(!q||JSON.stringify(b).toLowerCase().includes(q)));
+    // last 7 days chart by booking date (or created)
+    const days=[...Array(7)].map((_,i)=>ymd(addDays(today(),i-3)));
+    const per=days.map(k=>act.filter(b=>b.date===k).length),mx=Math.max(1,...per);
+    v.innerHTML=`<div class="row between" style="margin-top:22px"><div><div class="eyebrow">Admin · ${esc(d.brand)}</div><h2 style="font-size:30px">${label}</h2></div><div class="row"><span class="demo-note">Demo admin: changes are instant and reset on reload</span></div></div>
+    <div class="stats"><div class="card stat"><b>${all.length}</b><span>Total ${label.toLowerCase()}</span></div><div class="card stat"><b>${money(rev)}</b><span>Revenue (active)</span></div><div class="card stat"><b>${all.filter(b=>/pend|new|placed/i.test(b.status)).length}</b><span>Awaiting action</span></div><div class="card stat"><b>${todayN}</b><span>Scheduled today</span></div></div>
+    <div class="two" style="grid-template-columns:2fr 1fr;margin-bottom:14px"><div class="card pad"><b>${label} by day</b><div class="bars">${per.map((n,i)=>`<div style="height:${n/mx*100}%"><em>${n||''}</em><span>${pdate(days[i]).toLocaleDateString(undefined,{weekday:'short'})}</span></div>`).join('')}</div><div style="height:20px"></div></div>
+      <div class="card pad"><b>Status breakdown</b><div style="display:grid;gap:8px;margin-top:10px">${statuses.map(x=>`<div class="line"><span class="st ${stCls(x)}">${x}</span><b>${all.filter(b=>b.status===x).length}</b></div>`).join('')}</div></div></div>
+    ${opts.top||''}
+    <div class="card pad"><div class="row between" style="margin-bottom:10px"><div class="row"><button class="chip ${f==='all'?'on':''}" data-f="all">All</button>${statuses.map(x=>`<button class="chip ${f===x?'on':''}" data-f="${x}">${x}</button>`).join('')}</div><input id="aq" placeholder="Search name, ref, phone…" style="max-width:260px" value="${esc(q)}"></div>
+    <div class="tablewrap"><table><thead><tr><th>Ref</th><th>Customer</th><th>${esc(E.itemLabel||'Item')}</th><th>When</th><th>Details</th><th>Total</th><th>Status</th>${opts.extraTh||''}</tr></thead><tbody>
+    ${rows.map(b=>`<tr><td class="mono">${esc(b.ref)}</td><td><b>${esc(b.name)}</b><div class="small mute">${esc(b.phone||'')}</div></td><td>${esc(b.item)}</td><td>${b.date?esc(fmtD(b.date)):''}${b.end?' → '+esc(fmtD(b.end)):''}${b.time?'<div class="small mute">'+esc(b.time)+'</div>':''}</td><td class="small" style="max-width:240px">${esc(b.details||'')}</td><td><b>${money(b.total)}</b></td>
+      <td><select data-ref="${esc(b.ref)}">${statuses.map(x=>`<option ${x===b.status?'selected':''}>${x}</option>`).join('')}</select></td>${opts.extraTd?opts.extraTd(b):''}</tr>`).join('')||`<tr><td colspan="9" class="empty">No ${label.toLowerCase()} found.</td></tr>`}
+    </tbody></table></div></div>${opts.bottom||''}`;
+    $$('[data-f]',v).forEach(b=>b.onclick=()=>{f=b.dataset.f;draw()});
+    const aq=$('#aq',v);aq.oninput=()=>{q=aq.value.toLowerCase();const p=aq.selectionStart;draw();const n=$('#aq',v);n.focus();n.setSelectionRange(p,p)};
+    $$('select[data-ref]',v).forEach(sel=>sel.onchange=()=>{const b=s.bookings.find(x=>x.ref===sel.dataset.ref);b.status=sel.value;toast(b.ref+' → '+b.status);draw()});
+    opts.bind&&opts.bind(v,draw);
+  };draw();
+}
+
+/* ---------- confirmation ---------- */
+function confirmModal(d,b,extra=''){
+  const m=modal(`<div class="okmark">✓</div><h3 style="font-size:26px">${esc(d.okTitle||'Booking received!')}</h3><p class="mute">Thank you, ${esc(b.name.split(' ')[0])}. ${b.status==='Pending'?'Your request is waiting for approval. We\'ll confirm by SMS/WhatsApp shortly.':'A confirmation has been sent to your phone.'}</p>
+  <div class="ticket"><div><div class="eyebrow">Reference</div><div class="mono" style="font-size:22px;font-weight:700">${esc(b.ref)}</div><div class="small" style="margin-top:6px"><b>${esc(b.item)}</b><br>${b.date?esc(fmtD(b.date)):''}${b.end?' → '+esc(fmtD(b.end)):''} ${esc(b.time||'')}<br>${esc(b.details||'')}</div><div style="margin-top:8px;font-family:Syne;font-size:20px">${money(b.total)}</div></div><div class="qr" id="qrbox"></div></div>
+  ${extra}<div class="row" style="margin-top:16px"><button class="btn pri" id="seeAdmin">See it in the admin dashboard →</button><button class="btn ghost x2">Book another</button></div>`);
+  qr($('#qrbox',m),d.brand+' | '+b.ref+' | '+b.item+' | '+(b.date||'')+' '+(b.time||''));
+  $('#seeAdmin',m).onclick=()=>{m.remove();goAdmin()};$('.x2',m).onclick=()=>{m.remove();renderDemo()};return m;
+}
+function seedPeople(s,n,make){for(let i=0;i<n;i++){const name=pick(NAMES);const b=make(i);if(!b)continue;s.bookings.push({ref:mkRef(b.prefix),name,phone:phoneOf(name),email:name.split(' ')[0].toLowerCase()+'@mail.com',created:Date.now()-i*36e5,...b})}}
+/* ================= BOOKING ENGINES ================= */
+const ENG={};
+
+/* ---------- RANGE: hotels, car rental, availability calendar, equipment ---------- */
+ENG.range={
+  label:'Reservations',itemLabel:'Unit',
+  seed(d,s){d.items.forEach((it,i)=>{let off=1+Math.floor(rnd()*4);for(let k=0;k<3;k++){const len=1+Math.floor(rnd()*4);const a=ymd(addDays(today(),off)),b=ymd(addDays(today(),off+len));
+    seedPeople(s,1,()=>({item:it.n,date:a,end:b,units:len,details:len+' '+d.unit+(len>1?'s':'')+(d.guests?' · '+(1+Math.floor(rnd()*it.cap))+' guests':''),total:len*it.p,status:pick(['Confirmed','Confirmed','Pending'])}));off+=len+2+Math.floor(rnd()*8)}})},
+  booked(d,item){const set=new Set();st(d).bookings.filter(b=>active(b)&&b.item===item).forEach(b=>{for(let x=pdate(b.date);x<pdate(b.end);x=addDays(x,1))set.add(ymd(x))});return set},
+  site(d,box){
+    const S={i:0,a:null,b:null,ex:new Set(),g:Math.min(2,d.items[0].cap||2),loc:d.locations?d.locations[0]:'',m:0};
+    const draw=()=>{
+      const it=d.items[S.i],bk=this.booked(d,it.n),units=S.a&&S.b?diffDays(S.a,S.b):0;
+      const exTot=[...S.ex].reduce((a,n)=>{const e=d.extras.find(x=>x.n===n);return a+(e.per==='unit'?e.p*Math.max(units,0):e.p)},0);
+      const total=units*it.p+exTot;
+      const cal=off=>{const base=new Date(today().getFullYear(),today().getMonth()+off,1);const first=(base.getDay()+6)%7;const dim=new Date(base.getFullYear(),base.getMonth()+1,0).getDate();
+        let g='';['Mo','Tu','We','Th','Fr','Sa','Su'].forEach(x=>g+=`<div class="dow">${x}</div>`);for(let i=0;i<first;i++)g+='<div></div>';
+        for(let dd=1;dd<=dim;dd++){const k=ymd(new Date(base.getFullYear(),base.getMonth(),dd)),past=pdate(k)<today();const isB=bk.has(k);
+          const cls=[isB?'booked':'',k===S.a||k===S.b?'edge':'',S.a&&S.b&&k>S.a&&k<S.b?'in':'',k===ymd(today())?'today':''].join(' ');
+          const dis=past||(isB&&!(S.a&&!S.b&&k>S.a));g+=`<button type="button" class="${cls}" data-k="${k}" ${dis?'disabled':''}>${dd}</button>`}
+        return `<div class="cal"><h5>${base.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</h5><div class="g">${g}</div></div>`};
+      box.innerHTML=`<div class="layout"><div>
+        <div class="step"><h4><i>1</i>Choose ${esc(d.itemWord||'an option')}</h4><div class="items">${d.items.map((x,i)=>`<button type="button" class="item ${i===S.i?'on':''}" data-i="${i}"><div class="ph" style="background:${grad(x.n)}">${x.e}</div><b>${esc(x.n)}</b><small>${esc(x.f.join(' · '))}</small><span class="price">${money(x.p)} <span class="mute small">/ ${d.unit}</span></span></button>`).join('')}</div></div>
+        <div class="step card pad"><div class="row between"><h4 style="margin:0"><i style="font-style:normal" class="badge">2</i> ${esc(d.rangeWord||'Select dates')}</h4><div class="row"><button class="iconbtn" data-m="-1" ${S.m<=0?'disabled':''}>‹</button><button class="iconbtn" data-m="1">›</button></div></div>
+          <p class="small mute" style="margin:6px 0 12px">${S.a&&!S.b?'Now pick your '+(d.endWord||'end date')+'.':'Tap your '+(d.startWord||'start date')+', then your '+(d.endWord||'end date')+'.'}</p>
+          <div class="cals">${cal(S.m)}${cal(S.m+1)}</div><div class="legend"><span><i style="background:var(--acc)"></i>Selected</span><span><i style="background:repeating-linear-gradient(45deg,var(--bad) 0 3px,transparent 3px 6px)"></i>Booked</span><span><i style="background:var(--bg2)"></i>Available</span></div></div>
+        ${d.extras.length?`<div class="step"><h4><i>3</i>Extras</h4><div class="row">${d.extras.map(e=>`<button type="button" class="chip ${S.ex.has(e.n)?'on':''}" data-ex="${esc(e.n)}">${esc(e.n)} · ${money(e.p)}${e.per==='unit'?'/'+d.unit:''}</button>`).join('')}</div></div>`:''}
+      </div><div class="aside"><div class="card sum"><h3>Your ${esc(d.sumWord||'booking')}</h3>
+        <div class="line"><span>${esc(d.itemWord2||'Item')}</span><b>${esc(it.n)}</b></div>
+        <div class="line"><span>${esc(d.startWord||'From')}</span><b>${S.a?fmtD(S.a):'—'}</b></div><div class="line"><span>${esc(d.endWord||'To')}</span><b>${S.b?fmtD(S.b):'—'}</b></div>
+        ${d.guests?`<div class="line"><span>Guests</span>${qty('g',S.g,1,it.cap)}</div>`:''}
+        ${d.locations?`<label>${esc(d.locLabel||'Location')}<select id="loc">${d.locations.map(l=>`<option ${l===S.loc?'selected':''}>${esc(l)}</option>`).join('')}</select></label>`:''}
+        <div class="line"><span>${units||0} ${d.unit}${units===1?'':'s'} × ${money(it.p)}</span><b>${money(units*it.p)}</b></div>
+        ${[...S.ex].map(n=>{const e=d.extras.find(x=>x.n===n);return `<div class="line"><span>${esc(n)}</span><b>${money(e.per==='unit'?e.p*units:e.p)}</b></div>`}).join('')}
+        <div class="total"><span>Total</span><span>${money(total)}</span></div>${custFields()}<button class="btn pri block" id="book" ${units>0?'':'disabled'}>${esc(d.cta||'Book now')} →</button></div></div></div>`;
+      $$('[data-i]',box).forEach(b=>b.onclick=()=>{S.i=+b.dataset.i;S.a=S.b=null;S.g=Math.min(S.g,d.items[S.i].cap||9);draw()});
+      $$('[data-m]',box).forEach(b=>b.onclick=()=>{S.m=Math.max(0,S.m+ +b.dataset.m);draw()});
+      $$('.cal button[data-k]',box).forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+        if(!S.a||S.b||k<=S.a){if(bk.has(k))return;S.a=k;S.b=null}else{for(let x=pdate(S.a);x<pdate(k);x=addDays(x,1))if(bk.has(ymd(x))){toast('Some dates in that range are already booked');return}S.b=k}draw()});
+      $$('[data-ex]',box).forEach(b=>b.onclick=()=>{const n=b.dataset.ex;S.ex.has(n)?S.ex.delete(n):S.ex.add(n);draw()});
+      const lc=$('#loc',box);if(lc)lc.onchange=()=>S.loc=lc.value;
+      bindQty(box,(k,v)=>{S.g=v});
+      $('#book',box).onclick=()=>{const c=readCust(box);if(!c)return;
+        const b=addBooking(d,{...c,item:it.n,date:S.a,end:S.b,units,total,details:[units+' '+d.unit+(units>1?'s':''),d.guests?S.g+' guests':'',d.locations?S.loc:'',...S.ex].filter(Boolean).join(' · ')});confirmModal(d,b)};
+    };draw();
+  }
+};
+
+/* ---------- SLOTS: services, appointments, rooms, assets, classes, parking, cleaning ---------- */
+ENG.slots={
+  label:'Bookings',itemLabel:'Booking',
+  slotsFor(d,r,date){const out=[];if(d.mode==='class'){(r.times||[]).forEach(t=>out.push(t));return out}
+    const dur=d.mode==='park'?60:r.dur;for(let t=d.open[0]*60;t+dur<=d.open[1]*60;t+=d.step)out.push(m2t(t));return out},
+  seed(d,s){for(let i=0;i<14;i++){const date=ymd(addDays(today(),Math.floor(rnd()*7)));if(d.closed&&d.closed.includes(pdate(date).getDay()))continue;const r=pick(d.resources);const ts=this.slotsFor(d,r,date);if(!ts.length)continue;const t=pick(ts);
+    const staff=r.staff?pick(r.staff):'';const hrs=d.mode==='park'?1+Math.floor(rnd()*4):0;const dur=d.mode==='park'?hrs*60:(r.dur||60);
+    if(d.mode!=='class'&&d.mode!=='park'&&this.taken(d,s,r,staff,date,t2m(t),dur))continue;
+    seedPeople(s,1,()=>({item:r.n+(staff?' · '+staff:''),res:r.n,staff,date,time:t+'–'+m2t(t2m(t)+dur),t0:t2m(t),t1:t2m(t)+dur,details:d.mode==='park'?hrs+' h · plate RAD '+(100+Math.floor(rnd()*899))+' '+String.fromCharCode(65+Math.floor(rnd()*26)):d.mode==='class'?'1 spot':(r.d||''),total:d.mode==='park'?r.p*hrs:r.p,status:d.approval?pick(['Pending','Approved','Approved']):pick(['Confirmed','Confirmed','Pending','Completed'])}))}},
+  taken(d,s,r,staff,date,t0,dur){return s.bookings.filter(b=>active(b)&&b.res===r.n&&b.date===date&&(!staff||b.staff===staff)&&b.t0<t0+dur&&t0<b.t1).length},
+  get statuses(){return CUR_DEMO&&CUR_DEMO.approval?['Pending','Approved','Rejected','Completed']:STAT},
+  site(d,box){
+    const s=st(d);const S={r:0,staff:'',date:firstOpen(d.closed),t:null,hrs:2,q:{},ex:new Set()};(d.quote?.fields||[]).forEach(f=>S.q[f.k]=f.def??1);
+    const draw=()=>{
+      const r=d.resources[S.r];const dur=d.mode==='park'?S.hrs*60:(r.dur||60);
+      const isToday=S.date===ymd(today());
+      const slots=this.slotsFor(d,r,S.date).map(t=>{const t0=t2m(t);let left=1,ok=true,info='';
+        if(isToday&&t0<=nowMin())ok=false;
+        if(d.mode==='class'){const dayOk=!r.days||r.days.includes(pdate(S.date).getDay());if(!dayOk)return null;const n=s.bookings.filter(b=>active(b)&&b.res===r.n&&b.date===S.date&&b.t0===t0).length;left=r.cap-n;info=left>0?left+' left':'Full';ok=ok&&left>0}
+        else if(d.mode==='park'){if(t0+dur>d.open[1]*60)ok=false;const n=this.taken(d,s,r,'',S.date,t0,dur);left=r.cap-n;info=left>0?left+' free':'Full';ok=ok&&left>0}
+        else if(r.staff){const free=(S.staff?[S.staff]:r.staff).filter(p=>!this.taken(d,s,r,p,S.date,t0,dur));ok=ok&&free.length>0}
+        else ok=ok&&!this.taken(d,s,r,'',S.date,t0,dur);
+        return{t,ok,info}}).filter(Boolean);
+      if(S.t&&!slots.find(x=>x.t===S.t&&x.ok))S.t=null;
+      let total=d.mode==='park'?r.p*S.hrs:r.p;const qlines=[];
+      if(d.quote){d.quote.fields.forEach(f=>{const c=(S.q[f.k]||0)*f.p;total+=c;if(S.q[f.k])qlines.push([S.q[f.k]+' × '+f.n,c])});[...S.ex].forEach(n=>{const e=d.quote.extras.find(x=>x.n===n);total+=e.p;qlines.push([n,e.p])})}
+      box.innerHTML=`<div class="layout"><div>
+        <div class="step"><h4><i>1</i>${esc(d.resLabel)}</h4><div class="items">${d.resources.map((x,i)=>`<button type="button" class="item ${i===S.r?'on':''}" data-r="${i}"><div class="row"><span class="ph" style="background:${grad(x.n)};width:46px;height:46px;font-size:22px;margin:0">${x.e}</span><div style="display:grid"><b>${esc(x.n)}</b><small>${esc(x.d||'')}</small></div></div><span class="price">${x.p?money(x.p):'Free'}${d.mode==='park'?' <span class="mute small">/ hour</span>':''}${x.dur&&d.mode!=='park'?' <span class="mute small">· '+x.dur+' min</span>':''}${x.cap&&d.mode==='class'?' <span class="mute small">· '+x.cap+' spots</span>':''}${x.cap&&d.mode==='park'?' <span class="mute small">· '+x.cap+' spaces</span>':''}</span></button>`).join('')}</div></div>
+        ${r.staff?`<div class="step"><h4><i>·</i>${esc(d.staffLabel||'Staff')}</h4><div class="row"><button class="chip ${!S.staff?'on':''}" data-st="">Any available</button>${r.staff.map(p=>`<button class="chip ${S.staff===p?'on':''}" data-st="${esc(p)}">${esc(p)}</button>`).join('')}</div></div>`:''}
+        ${d.mode==='park'?`<div class="step"><h4><i>·</i>How long?</h4>${qty('hrs',S.hrs,1,12)} <span class="mute">hours</span></div>`:''}
+        ${d.quote?`<div class="step card pad"><h4><i>·</i>Your home</h4><div class="row" style="gap:22px">${d.quote.fields.map(f=>`<div><div class="small mute">${esc(f.n)} (+${money(f.p)})</div>${qty(f.k,S.q[f.k],0,f.max)}</div>`).join('')}</div><div class="row" style="margin-top:12px">${d.quote.extras.map(e=>`<button class="chip ${S.ex.has(e.n)?'on':''}" data-ex="${esc(e.n)}">${esc(e.n)} +${money(e.p)}</button>`).join('')}</div></div>`:''}
+        <div class="step"><h4><i>2</i>Pick a date</h4>${dateStrip(14,S.date,d.closed||[])}</div>
+        <div class="step"><h4><i>3</i>Pick a time</h4>${slots.length?`<div class="times">${slots.map(x=>`<button class="chip ${S.t===x.t?'on':''}" data-t="${x.t}" ${x.ok?'':'disabled'}>${x.t}${x.info?`<small>${x.info}</small>`:''}</button>`).join('')}</div>`:'<div class="empty card">No sessions on this day. Try another date.</div>'}</div>
+      </div><div class="aside"><div class="card sum"><h3>Summary</h3>
+        <div class="line"><span>${esc(d.resWord||'Service')}</span><b>${esc(r.n)}</b></div>${r.staff?`<div class="line"><span>${esc(d.staffLabel||'Staff')}</span><b>${esc(S.staff||'Any available')}</b></div>`:''}
+        <div class="line"><span>Date</span><b>${fmtD(S.date)}</b></div><div class="line"><span>Time</span><b>${S.t?S.t+(d.mode!=='class'?'–'+m2t(t2m(S.t)+dur):''):'—'}</b></div>
+        ${d.mode==='park'?`<div class="line"><span>${S.hrs} h × ${money(r.p)}</span><b>${money(r.p*S.hrs)}</b></div>`:d.quote?`<div class="line"><span>Base · ${esc(r.n)}</span><b>${money(r.p)}</b></div>`+qlines.map(([a,b])=>`<div class="line"><span>${esc(a)}</span><b>${money(b)}</b></div>`).join(''):''}
+        <div class="total"><span>Total</span><span>${money(total)}</span></div>
+        ${custFields(d.mode==='park'?'<label>Car plate number<input name="plate" placeholder="RAD 123 A"></label>':d.notes?`<label>${esc(d.notes)}<textarea name="notes" rows="2"></textarea></label>`:'')}
+        <button class="btn pri block" id="book" ${S.t?'':'disabled'}>${esc(d.cta||'Confirm booking')} →</button>${d.approval?'<div class="small mute">Requests need admin approval.</div>':''}</div></div></div>`;
+      $$('[data-r]',box).forEach(b=>b.onclick=()=>{S.r=+b.dataset.r;S.staff='';S.t=null;draw()});
+      $$('[data-st]',box).forEach(b=>b.onclick=()=>{S.staff=b.dataset.st;draw()});
+      $$('[data-date]',box).forEach(b=>b.onclick=()=>{S.date=b.dataset.date;S.t=null;draw()});
+      $$('[data-t]',box).forEach(b=>b.onclick=()=>{S.t=b.dataset.t;draw()});
+      $$('[data-ex]',box).forEach(b=>b.onclick=()=>{const n=b.dataset.ex;S.ex.has(n)?S.ex.delete(n):S.ex.add(n);draw()});
+      bindQty(box,(k,v)=>{if(k==='hrs'){S.hrs=v;S.t=null}else S.q[k]=v;draw()});
+      $('#book',box).onclick=()=>{const c=readCust(box);if(!c)return;const t0=t2m(S.t);let staff=S.staff;
+        if(r.staff&&!staff)staff=r.staff.find(p=>!this.taken(d,s,r,p,S.date,t0,dur));
+        const plate=$('[name=plate]',box)?.value.trim(),notes=$('[name=notes]',box)?.value.trim();
+        if(d.mode==='park'&&!plate){toast('Please enter your car plate number');return}
+        const det=d.mode==='park'?S.hrs+' h · plate '+plate:d.quote?qlines.map(x=>x[0]).join(', '):d.mode==='class'?'1 spot':(r.d||'');
+        const b=addBooking(d,{...c,item:r.n+(staff?' · '+staff:''),res:r.n,staff:staff||'',date:S.date,time:S.t+'–'+m2t(t0+dur),t0,t1:t0+(d.mode==='class'?1:dur),details:[det,notes].filter(Boolean).join(' · '),total});confirmModal(d,b)};
+    };draw();
+  }
+};
+
+/* ---------- SEATS: cinema, bus, ferry/tours, event tickets ---------- */
+ENG.seats={
+  label:'Tickets',itemLabel:'Show / trip',statuses:['Confirmed','Checked-in','Cancelled'],
+  seatIds(d){const L=d.layout,o=[];for(let r=0;r<L.rows;r++)for(let c=0;c<L.cols;c++)o.push(String.fromCharCode(65+r)+(c+1));return o},
+  takenSet(d,show,date,time){const set=new Set();if(d.mode==='map'){const h=hash(show+date+time);this.seatIds(d).forEach((id,i)=>{if(hash(id+h)%100<(d.fill||30))set.add(id)})}
+    st(d).bookings.filter(b=>active(b)&&b.item===show&&b.date===date&&b.time===time).forEach(b=>(b.seats||[]).forEach(x=>set.add(x)));return set},
+  sold(d,ev,tier){const h=hash(ev.n+tier.n);let n=Math.floor(tier.qty*((h%55)+20)/100);st(d).bookings.filter(b=>active(b)&&b.item===ev.n).forEach(b=>n+=(b.tiers||{})[tier.n]||0);return Math.min(n,tier.qty)},
+  seed(d,s){for(let i=0;i<10;i++){const sh=pick(d.shows);const date=ymd(addDays(today(),Math.floor(rnd()*3)));const time=d.mode==='map'?pick(sh.times):sh.time;
+    if(d.mode==='map'){const k=1+Math.floor(rnd()*3),row=String.fromCharCode(65+Math.floor(rnd()*d.layout.rows)),c0=1+Math.floor(rnd()*(d.layout.cols-k));const seats=[...Array(k)].map((_,j)=>row+(c0+j));
+      seedPeople(s,1,()=>({item:sh.n,date,time,seats,details:'Seats '+seats.join(', '),total:k*sh.p,status:pick(['Confirmed','Confirmed','Checked-in'])}))}
+    else{const t=pick(sh.tiers),k=1+Math.floor(rnd()*3);seedPeople(s,1,()=>({item:sh.n,date:ymd(addDays(today(),sh.off)),time:sh.time,tiers:{},details:k+'× '+t.n,total:k*t.p,status:pick(['Confirmed','Confirmed','Checked-in'])}))}}},
+  site(d,box){
+    const S={s:0,date:ymd(today()),time:null,sel:new Set(),q:{}};
+    const draw=()=>{
+      const sh=d.shows[S.s];
+      if(d.mode==='tiers'){
+        const date=ymd(addDays(today(),sh.off));let total=0,cnt=0;sh.tiers.forEach(t=>{total+=(S.q[t.n]||0)*t.p;cnt+=S.q[t.n]||0});
+        box.innerHTML=`<div class="layout"><div><div class="step"><h4><i>1</i>Choose an event</h4><div class="items">${d.shows.map((x,i)=>`<button class="item ${i===S.s?'on':''}" data-s="${i}"><div class="ph" style="background:${grad(x.n)}">${x.e}</div><b>${esc(x.n)}</b><small>📅 ${fmtD(ymd(addDays(today(),x.off)))} · ${x.time}<br>📍 ${esc(x.venue)}</small><span class="price">from ${money(Math.min(...x.tiers.map(t=>t.p)))}</span></button>`).join('')}</div></div>
+          <div class="step card pad2"><h4><i>2</i>Select tickets</h4><p class="mute" style="margin-bottom:12px">${esc(sh.d)}</p>${sh.tiers.map(t=>{const left=t.qty-this.sold(d,sh,t);return `<div class="row between" style="padding:12px 0;border-bottom:1px solid var(--line)"><div><b>${esc(t.n)}</b> <span class="price" style="color:var(--acc);font-weight:700">${money(t.p)}</span><div class="small mute">${esc(t.d||'')} · <span class="${left<20?'st st-warn':''}">${left>0?left+' left':'Sold out'}</span></div></div>${left>0?qty(t.n,S.q[t.n]||0,0,Math.min(10,left)):'<span class="st st-bad">Sold out</span>'}</div>`}).join('')}</div></div>
+          <div class="aside"><div class="card sum"><h3>${esc(sh.n)}</h3><div class="line"><span>Date</span><b>${fmtD(date)} · ${sh.time}</b></div><div class="line"><span>Venue</span><b>${esc(sh.venue)}</b></div>
+          ${sh.tiers.filter(t=>S.q[t.n]).map(t=>`<div class="line"><span>${S.q[t.n]}× ${esc(t.n)}</span><b>${money(S.q[t.n]*t.p)}</b></div>`).join('')}<div class="total"><span>Total</span><span>${money(total)}</span></div>${custFields()}<button class="btn pri block" id="book" ${cnt?'':'disabled'}>Buy ${cnt||''} ticket${cnt===1?'':'s'} →</button></div></div></div>`;
+        $$('[data-s]',box).forEach(b=>b.onclick=()=>{S.s=+b.dataset.s;S.q={};draw()});
+        bindQty(box,(k,v)=>{S.q[k]=v;draw()});
+        $('#book',box).onclick=()=>{const c=readCust(box);if(!c)return;const tiers={...S.q};const b=addBooking(d,{...c,item:sh.n,date,time:sh.time,tiers,details:Object.entries(tiers).filter(x=>x[1]).map(([k,v])=>v+'× '+k).join(', '),total});confirmModal(d,b,'<p class="small mute" style="margin-top:10px">Show this QR code at the entrance. Staff scan it in the admin “Check-in” box.</p>')};
+        return}
+      if(!S.time||!sh.times.includes(S.time))S.time=sh.times.find(t=>!(S.date===ymd(today())&&t2m(t)<=nowMin()))||null;
+      const taken=S.time?this.takenSet(d,sh.n,S.date,S.time):new Set();
+      const L=d.layout;let grid='';for(let r=0;r<L.rows;r++){const vip=(L.vip||[]).includes(r);for(let c=0;c<L.cols;c++){const id=String.fromCharCode(65+r)+(c+1);
+        if((L.aisles||[]).includes(c))grid+='<div class="seat gap"></div>';grid+=`<button class="seat ${vip?'vip':''} ${S.sel.has(id)?'on':''}" data-seat="${id}" ${taken.has(id)||!S.time?'disabled':''} title="${id}${vip?' · '+(d.vipName||'VIP'):''}">${id}</button>`}}
+      const cols=L.cols+(L.aisles||[]).length;
+      const price=id=>sh.p*((L.vip||[]).includes(id.charCodeAt(0)-65)?(L.vipMult||1.5):1);
+      const total=[...S.sel].reduce((a,id)=>a+price(id),0);
+      box.innerHTML=`<div class="layout"><div>
+        <div class="step"><h4><i>1</i>${esc(d.showLabel)}</h4><div class="items">${d.shows.map((x,i)=>`<button class="item ${i===S.s?'on':''}" data-s="${i}"><div class="ph" style="background:${grad(x.n)}">${x.e}</div><b>${esc(x.n)}</b><small>${esc(x.d)}</small><span class="price">${money(x.p)}</span></button>`).join('')}</div></div>
+        <div class="step"><h4><i>2</i>Date & time</h4>${dateStrip(d.days||7,S.date)}<div class="row" style="margin-top:10px">${sh.times.map(t=>`<button class="chip ${S.time===t?'on':''}" data-time="${t}" ${S.date===ymd(today())&&t2m(t)<=nowMin()?'disabled':''}>${t}</button>`).join('')}</div></div>
+        <div class="step card pad"><h4><i>3</i>Pick your seats</h4>${d.front==='DRIVER'?'<div class="busfront">🚍 Front · Driver</div>':`<div class="screen"></div><div class="center small mute" style="text-align:center;margin-bottom:12px">${esc(d.front||'SCREEN')}</div>`}
+          <div class="seatwrap"><div class="seats" style="grid-template-columns:repeat(${cols},30px)">${grid}</div></div>
+          <div class="legend" style="justify-content:center"><span><i style="background:var(--card2);outline:1px solid var(--line)"></i>Free</span><span><i style="background:var(--acc)"></i>Selected</span><span><i style="background:color-mix(in srgb,var(--bad) 40%,var(--card2))"></i>Taken</span>${L.vip?`<span><i style="outline:1px solid var(--warn)"></i>${esc(d.vipName||'VIP')} ×${L.vipMult}</span>`:''}</div></div>
+      </div><div class="aside"><div class="card sum"><h3>${esc(sh.n)}</h3><div class="line"><span>When</span><b>${fmtD(S.date)} · ${S.time||'—'}</b></div><div class="line"><span>Seats</span><b>${[...S.sel].join(', ')||'—'}</b></div>
+        ${S.sel.size?`<div class="line"><span>${S.sel.size} × ticket</span><b>${money(total)}</b></div>`:''}<div class="total"><span>Total</span><span>${money(total)}</span></div>${custFields()}<button class="btn pri block" id="book" ${S.sel.size?'':'disabled'}>Pay & get e-ticket →</button></div></div></div>`;
+      $$('[data-s]',box).forEach(b=>b.onclick=()=>{S.s=+b.dataset.s;S.sel.clear();S.time=null;draw()});
+      $$('[data-date]',box).forEach(b=>b.onclick=()=>{S.date=b.dataset.date;S.sel.clear();S.time=null;draw()});
+      $$('[data-time]',box).forEach(b=>b.onclick=()=>{S.time=b.dataset.time;S.sel.clear();draw()});
+      $$('[data-seat]',box).forEach(b=>b.onclick=()=>{const id=b.dataset.seat;if(S.sel.has(id))S.sel.delete(id);else{if(S.sel.size>=(d.maxSeats||8)){toast('Max '+(d.maxSeats||8)+' seats per booking');return}S.sel.add(id)}draw()});
+      $('#book',box).onclick=()=>{const c=readCust(box);if(!c)return;const seats=[...S.sel];const b=addBooking(d,{...c,item:sh.n,date:S.date,time:S.time,seats,details:'Seats '+seats.join(', '),total});confirmModal(d,b,'<p class="small mute" style="margin-top:10px">Show this e-ticket when boarding / at the door.</p>')};
+    };draw();
+  },
+  admin(d,v){adminGeneric(d,v,{top:`<div class="card pad" style="margin-bottom:14px"><div class="row"><b>🎫 Check-in</b><input id="ci" placeholder="Type or scan ticket reference, e.g. ${esc(st(d).bookings[0]?.ref||'BK-XXXXX')}" style="max-width:340px"><button class="btn pri sm" id="ciBtn">Check in</button><span id="ciMsg" class="small"></span></div></div>`,
+    bind:(v,draw)=>{$('#ciBtn',v).onclick=()=>{const r=$('#ci',v).value.trim().toUpperCase();const b=st(d).bookings.find(x=>x.ref===r);const m=$('#ciMsg',v);
+      if(!b){m.innerHTML='<span class="st st-bad">Ticket not found</span>';return}if(b.status==='Cancelled'){m.innerHTML='<span class="st st-bad">Ticket cancelled</span>';return}
+      if(b.status==='Checked-in'){m.innerHTML='<span class="st st-warn">Already checked in</span>';return}b.status='Checked-in';toast('✓ '+b.name+' checked in');draw()}}})}
+};
+
+/* ---------- RIDE: taxi, limo, shuttle ---------- */
+ENG.ride={
+  label:'Rides',itemLabel:'Route',statuses:['Requested','Assigned','On trip','Completed','Cancelled'],
+  dist(a,b){return Math.max(2,Math.round(Math.hypot(a.x-b.x,a.y-b.y)*0.32*10)/10)},
+  fare(d,v,km,S){if(d.mode==='limo'&&S.svc==='hourly')return v.hr*S.hrs;if(d.mode==='shuttle'&&S.svc==='shared')return v.seat*S.pax;return Math.max(v.min,v.base+v.km*km)},
+  seed(d,s){for(let i=0;i<8;i++){const a=pick(d.places),b=pick(d.places.filter(x=>x!==a)),v=pick(d.vehicles),km=this.dist(a,b);
+    seedPeople(s,1,()=>({item:a.n+' → '+b.n,date:ymd(addDays(today(),Math.floor(rnd()*3))),time:m2t(360+Math.floor(rnd()*30)*30),details:v.n+' · '+km+' km',vehicle:v.n,driver:rnd()>.4?pick(d.drivers):'',total:Math.round(Math.max(v.min,v.base+v.km*km)),status:pick(['Requested','Assigned','Completed','Completed'])}))}},
+  site(d,box){
+    const S={a:0,b:Math.min(3,d.places.length-1),v:0,when:'now',date:ymd(today()),time:m2t(Math.min(22*60,Math.ceil((nowMin()+60)/30)*30)),svc:d.mode==='limo'?'transfer':d.mode==='shuttle'?'shared':'',hrs:3,pax:1};
+    const draw=()=>{
+      const A=d.places[S.a],B=d.places[S.b],km=this.dist(A,B),eta=Math.round(km/24*60+4);
+      const svcs=d.mode==='limo'?[['transfer','Point to point'],['hourly','By the hour']]:d.mode==='shuttle'?[['shared','Shared shuttle'],['private','Private van']]:[];
+      const map=`<svg class="map" viewBox="0 0 100 62" preserveAspectRatio="xMidYMid meet"><defs><pattern id="gp" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M6 0H0V6" fill="none" stroke="currentColor" stroke-opacity=".07" stroke-width=".3"/></pattern></defs><rect width="100" height="62" fill="url(#gp)" style="color:var(--ink)"/>
+        ${d.places.map((p,i)=>`<g><circle cx="${p.x}" cy="${p.y}" r="${i===S.a||i===S.b?1.8:1}" fill="${i===S.a?'var(--acc)':i===S.b?'var(--acc2)':'var(--mute)'}"/><text x="${p.x+2}" y="${p.y+1}" font-size="2.4" fill="var(--mute)">${esc(p.n)}</text></g>`).join('')}
+        ${S.svc!=='hourly'?`<line id="route" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="var(--acc)" stroke-width=".8" stroke-dasharray="2 1.2"/>`:''}<text id="car" x="${A.x-2}" y="${A.y+1.2}" font-size="4">🚘</text></svg>`;
+      const fare=v=>Math.round(this.fare(d,v,km,S));
+      box.innerHTML=`<div class="layout"><div>
+        ${svcs.length?`<div class="step"><div class="row">${svcs.map(([k,n])=>`<button class="chip ${S.svc===k?'on':''}" data-svc="${k}">${n}</button>`).join('')}</div></div>`:''}
+        <div class="step card pad"><div class="two"><label>📍 Pickup<select id="pa">${d.places.map((p,i)=>`<option value="${i}" ${i===S.a?'selected':''}>${esc(p.n)}</option>`).join('')}</select></label>
+          ${S.svc==='hourly'?`<label>⏱ Hours<span>${qty('hrs',S.hrs,2,12)}</span></label>`:`<label>🏁 Drop-off<select id="pb">${d.places.map((p,i)=>`<option value="${i}" ${i===S.b?'selected':''} ${i===S.a?'disabled':''}>${esc(p.n)}</option>`).join('')}</select></label>`}</div>
+          <div style="margin-top:12px">${map}</div><div class="row small mute" style="margin-top:8px">${S.svc==='hourly'?`<span>🕒 ${S.hrs} hours with chauffeur, multiple stops allowed</span>`:`<span>🛣 ${km} km</span><span>⏱ ~${eta} min</span>`}</div></div>
+        <div class="step"><h4><i>·</i>When</h4><div class="row"><button class="chip ${S.when==='now'?'on':''}" data-when="now">${d.mode==='taxi'?'Now':'As soon as possible'}</button><button class="chip ${S.when==='later'?'on':''}" data-when="later">Schedule</button>
+          ${S.when==='later'?`<input type="date" id="wd" value="${S.date}" min="${ymd(today())}" style="width:auto"><input type="time" id="wt" value="${S.time}" style="width:auto">`:''}</div></div>
+        ${d.mode==='shuttle'?`<div class="step"><h4><i>·</i>Passengers</h4>${qty('pax',S.pax,1,12)}</div>`:''}
+        <div class="step"><h4><i>·</i>${d.mode==='shuttle'&&S.svc==='shared'?'Shuttle':'Choose a vehicle'}</h4><div class="items">${d.vehicles.map((v,i)=>`<button class="item ${i===S.v?'on':''}" data-v="${i}"><div class="row"><span style="font-size:30px">${v.e}</span><div style="display:grid"><b>${esc(v.n)}</b><small>${v.seats} seats · ${esc(v.d||'')}</small></div></div><span class="price">${money(fare(v))}</span></button>`).join('')}</div></div>
+      </div><div class="aside"><div class="card sum"><h3>Trip summary</h3><div class="line"><span>Pickup</span><b>${esc(A.n)}</b></div>${S.svc!=='hourly'?`<div class="line"><span>Drop-off</span><b>${esc(B.n)}</b></div>`:''}
+        <div class="line"><span>Vehicle</span><b>${esc(d.vehicles[S.v].n)}</b></div><div class="line"><span>When</span><b>${S.when==='now'?'Now':fmtD(S.date)+' '+S.time}</b></div>
+        <div class="total"><span>Fare</span><span>${money(fare(d.vehicles[S.v]))}</span></div>${custFields(d.mode==='shuttle'?'<label>Flight number (optional)<input name="flight" placeholder="WB 101"></label>':'')}
+        <label>Payment<select id="pay"><option>MTN MoMo</option><option>Airtel Money</option><option>Cash</option><option>Card</option></select></label>
+        <button class="btn pri block" id="book">${d.mode==='taxi'&&S.when==='now'?'Request ride':'Book'} →</button></div></div></div>`;
+      $('#pa',box).onchange=e=>{S.a=+e.target.value;if(S.a===S.b)S.b=(S.a+1)%d.places.length;draw()};
+      const pb=$('#pb',box);if(pb)pb.onchange=e=>{S.b=+e.target.value;draw()};
+      $$('[data-v]',box).forEach(b=>b.onclick=()=>{S.v=+b.dataset.v;draw()});
+      $$('[data-svc]',box).forEach(b=>b.onclick=()=>{S.svc=b.dataset.svc;draw()});
+      $$('[data-when]',box).forEach(b=>b.onclick=()=>{S.when=b.dataset.when;draw()});
+      const wd=$('#wd',box),wt=$('#wt',box);if(wd){wd.onchange=()=>S.date=wd.value;wt.onchange=()=>S.time=wt.value}
+      bindQty(box,(k,v)=>{S[k]=v;draw()});
+      $('#book',box).onclick=()=>{const c=readCust(box);if(!c)return;const v=d.vehicles[S.v];const now=new Date();
+        const b=addBooking(d,{...c,item:S.svc==='hourly'?A.n+' (hourly)':A.n+' → '+B.n,date:S.when==='now'?ymd(today()):S.date,time:S.when==='now'?pad(now.getHours())+':'+pad(now.getMinutes()):S.time,vehicle:v.n,driver:'',
+          details:[v.n,S.svc==='hourly'?S.hrs+' h':km+' km',d.mode==='shuttle'?S.pax+' pax':'',$('[name=flight]',box)?.value.trim(),$('#pay',box).value].filter(Boolean).join(' · '),total:fare(v),status:'Requested'});
+        this.track(d,b,A,B,box)};
+    };draw();
+  },
+  track(d,b,A,B){const drv=pick(d.drivers),plate='RA'+String.fromCharCode(65+Math.floor(Math.random()*26))+' '+(100+Math.floor(Math.random()*899))+' '+String.fromCharCode(65+Math.floor(Math.random()*26));
+    const m=confirmModal(d,b,`<div class="card pad" style="margin-top:14px"><div class="row"><span class="avatar" style="width:44px;height:44px;border-radius:50%;background:${grad(drv)};display:grid;place-items:center;font-size:22px">🧑🏾‍✈️</span><div class="grow"><b>${esc(drv)}</b> <span class="mute small">⭐ 4.${7+Math.floor(Math.random()*3)}</span><div class="small mute">${esc(b.vehicle)} · ${plate}</div></div><a class="btn sm" style="background:#25D366;color:#fff" href="https://wa.me/250791886292" target="_blank" rel="noopener">Call</a></div>
+      <div class="stepper"><div class="on"></div><div></div><div></div><div></div></div><b id="trk">Finding your driver…</b></div>`);
+    const msgs=[['Driver assigned · arriving in 4 min','Assigned'],['Driver has arrived at pickup','Assigned'],['On trip to '+(B?B.n:'your stops'),'On trip'],['Trip completed. Thank you! ⭐⭐⭐⭐⭐','Completed']];let i=0;
+    const tick=()=>{if(!document.body.contains(m))return;const [t,s]=msgs[i];$('#trk',m).textContent=t;$$('.stepper div',m).forEach((x,j)=>x.classList.toggle('on',j<=i));b.status=s;b.driver=drv;i++;if(i<msgs.length)setTimeout(tick,2600)};setTimeout(tick,1500)},
+  admin(d,v){adminGeneric(d,v,{extraTh:'<th>Driver</th>',extraTd:b=>`<td><select data-drv="${esc(b.ref)}"><option value="">— assign —</option>${d.drivers.map(x=>`<option ${x===b.driver?'selected':''}>${esc(x)}</option>`).join('')}</select></td>`,
+    top:`<div class="card pad" style="margin-bottom:14px"><b>🚦 Drivers on duty</b><div class="row" style="margin-top:8px">${d.drivers.map(x=>{const busy=st(d).bookings.some(b=>b.driver===x&&/assigned|on trip/i.test(b.status));return `<span class="chip">${busy?'🟡':'🟢'} ${esc(x)}</span>`}).join('')}</div></div>`,
+    bind:(v,draw)=>$$('[data-drv]',v).forEach(s=>s.onchange=()=>{const b=st(d).bookings.find(x=>x.ref===s.dataset.drv);b.driver=s.value;if(s.value&&b.status==='Requested')b.status='Assigned';toast(s.value?'Assigned '+s.value:'Driver removed');draw()})})}
+};
+
+/* ---------- TABLES: restaurant, night club ---------- */
+ENG.tables={
+  label:'Reservations',itemLabel:'Table',
+  seed(d,s){for(let i=0;i<12;i++){const t=pick(d.tables),date=ymd(addDays(today(),Math.floor(rnd()*3))),time=pick(d.times);if(this.isTaken(d,t.id,date,time))continue;const p=Math.max(1,t.seats-Math.floor(rnd()*2));const pk=d.packages?pick(d.packages):null;
+    seedPeople(s,1,()=>({item:'Table '+t.id+' · '+t.zone,table:t.id,date,time,details:'Party of '+p+(pk?' · '+pk.n:''),total:pk?pk.p:(d.deposit||0)*p,status:pick(['Confirmed','Confirmed','Pending','Completed'])}))}},
+  isTaken(d,id,date,time){return st(d).bookings.some(b=>active(b)&&b.table===id&&b.date===date&&(d.nightly||b.time===time))},
+  site(d,box){
+    const S={date:firstOpen(d.closed),time:d.times[0],party:2,t:null,pk:0};
+    const draw=()=>{
+      if(S.date===ymd(today())&&t2m(S.time)<=nowMin()&&!d.nightly){const nx=d.times.find(t=>t2m(t)>nowMin());if(nx)S.time=nx}
+      const tb=d.tables.find(x=>x.id===S.t);if(tb&&(this.isTaken(d,tb.id,S.date,S.time)||tb.seats<S.party))S.t=null;
+      const pk=d.packages?d.packages[S.pk]:null,total=pk?pk.p:(d.deposit||0)*S.party;
+      box.innerHTML=`<div class="layout"><div>
+        <div class="step"><h4><i>1</i>Date</h4>${dateStrip(14,S.date,d.closed||[])}</div>
+        <div class="step row" style="gap:24px;align-items:flex-start">${d.nightly?'':`<div><h4 class="small mute" style="font-family:DM Sans;margin-bottom:8px">TIME</h4><div class="row">${d.times.map(t=>`<button class="chip ${S.time===t?'on':''}" data-time="${t}" ${S.date===ymd(today())&&t2m(t)<=nowMin()?'disabled':''}>${t}</button>`).join('')}</div></div>`}
+          <div><h4 class="small mute" style="font-family:DM Sans;margin-bottom:8px">GUESTS</h4>${qty('party',S.party,1,d.maxParty||10)}</div></div>
+        <div class="step"><h4><i>2</i>Choose your table</h4><div class="floor">${(d.labels||[]).map(l=>`<div class="lbl" style="left:${l.x}%;top:${l.y}%">${esc(l.t)}</div>`).join('')}
+          ${d.tables.map(t=>{const tk=this.isTaken(d,t.id,S.date,S.time),sm=t.seats<S.party;return `<button class="tbl ${t.shape} ${S.t===t.id?'on':tk?'taken':sm?'small':'free'}" data-t="${t.id}" style="left:${t.x}%;top:${t.y}%;width:${t.w}%;height:${t.h}%" ${tk||sm?'disabled':''} title="${esc(t.zone)} · ${t.seats} seats">${t.id}<small>${t.seats} 👤</small></button>`}).join('')}</div>
+          <div class="legend"><span><i style="border:2px solid var(--ok)"></i>Available</span><span><i style="background:var(--acc)"></i>Selected</span><span><i style="background:color-mix(in srgb,var(--bad) 40%,var(--card))"></i>Reserved</span><span><i style="background:var(--card);opacity:.4"></i>Too small</span></div></div>
+        ${d.packages?`<div class="step"><h4><i>3</i>Bottle package</h4><div class="items">${d.packages.map((p,i)=>`<button class="item ${i===S.pk?'on':''}" data-pk="${i}"><b>${esc(p.n)}</b><small>${esc(p.d)}</small><span class="price">${money(p.p)}</span></button>`).join('')}</div></div>`:''}
+      </div><div class="aside"><div class="card sum"><h3>Reservation</h3><div class="line"><span>Date</span><b>${fmtD(S.date)}${d.nightly?'':' · '+S.time}</b></div><div class="line"><span>Guests</span><b>${S.party}</b></div>
+        <div class="line"><span>Table</span><b>${tb&&S.t?esc(tb.id+' · '+tb.zone):'—'}</b></div>${pk?`<div class="line"><span>${esc(pk.n)}</span><b>${money(pk.p)}</b></div>`:d.deposit?`<div class="line"><span>Deposit ${money(d.deposit)} × ${S.party}</span><b>${money(total)}</b></div>`:''}
+        <div class="total"><span>${d.deposit?'Deposit':'Total'}</span><span>${money(total)}</span></div>${custFields(d.guestList?'<label>Guest list (one name per line)<textarea name="glist" rows="3"></textarea></label>':'<label>Special requests<textarea name="notes" rows="2" placeholder="Birthday, high chair, allergies…"></textarea></label>')}
+        <button class="btn pri block" id="book" ${S.t?'':'disabled'}>Reserve table →</button></div></div></div>`;
+      $$('[data-date]',box).forEach(b=>b.onclick=()=>{S.date=b.dataset.date;draw()});
+      $$('[data-time]',box).forEach(b=>b.onclick=()=>{S.time=b.dataset.time;draw()});
+      $$('[data-t]',box).forEach(b=>b.onclick=()=>{S.t=b.dataset.t;draw()});
+      $$('[data-pk]',box).forEach(b=>b.onclick=()=>{S.pk=+b.dataset.pk;draw()});
+      bindQty(box,(k,v)=>{S.party=v;draw()});
+      $('#book',box).onclick=()=>{const c=readCust(box);if(!c)return;const t=d.tables.find(x=>x.id===S.t);const gl=$('[name=glist]',box)?.value.trim().split('\n').filter(Boolean).length;const notes=$('[name=notes]',box)?.value.trim();
+        const b=addBooking(d,{...c,item:'Table '+t.id+' · '+t.zone,table:t.id,date:S.date,time:d.nightly?d.times[0]:S.time,details:['Party of '+S.party,pk?pk.n:'',gl?gl+' on guest list':'',notes].filter(Boolean).join(' · '),total});confirmModal(d,b)};
+    };draw();
+  }
+};
+
+/* ---------- EVENTS CALENDAR ---------- */
+ENG.events={
+  label:'Registrations',itemLabel:'Event',
+  init(d){return{evs:d.events.map((e,i)=>({...e,id:i,date:ymd(addDays(today(),e.off))}))}},
+  seed(d,s){s.evs.forEach(e=>{const k=Math.floor(rnd()*3);for(let i=0;i<k;i++){const q=1+Math.floor(rnd()*3);seedPeople(s,1,()=>({item:e.n,ev:e.id,qty:q,date:e.date,time:e.time,details:q+' seat'+(q>1?'s':''),total:q*e.p,status:pick(['Confirmed','Confirmed','Pending'])}))}})},
+  left(d,e){return e.cap-st(d).bookings.filter(b=>active(b)&&b.ev===e.id).reduce((a,b)=>a+b.qty,0)-Math.floor(e.cap*(hash(e.n)%40)/100)},
+  site(d,box){const s=st(d);const S={m:0,cat:'All',view:'month'};
+    const open=e=>{let q=1;const left=this.left(d,e);const m=modal(`<div class="eyebrow">${esc(e.cat)}</div><h3 style="font-size:28px;margin:6px 0">${e.e} ${esc(e.n)}</h3><p class="mute">📅 ${fmtD(e.date)} · ${e.time} &nbsp; 📍 ${esc(e.venue)}</p><p style="margin:12px 0">${esc(e.d)}</p>
+      <div class="row between card pad"><div><b>${e.p?money(e.p):'Free'}</b> <span class="small mute">per person · ${left>0?left+' seats left':'Fully booked'}</span></div>${left>0?qty('q',1,1,Math.min(10,left)):''}</div>
+      ${left>0?`<div style="margin-top:14px">${custFields()}</div><button class="btn pri block" style="margin-top:12px" id="reg">Register →</button>`:'<p class="mute" style="margin-top:12px">Join the waitlist via WhatsApp.</p>'}`);
+      bindQty(m,(k,v)=>q=v);const r=$('#reg',m);if(r)r.onclick=()=>{const c=readCust(m);if(!c)return;m.remove();const b=addBooking(d,{...c,item:e.n,ev:e.id,qty:q,date:e.date,time:e.time,details:q+' seat'+(q>1?'s':'')+' · '+e.venue,total:q*e.p});confirmModal(d,b)}};
+    const draw=()=>{const cats=['All',...new Set(s.evs.map(e=>e.cat))];const evs=s.evs.filter(e=>S.cat==='All'||e.cat===S.cat);
+      const base=new Date(today().getFullYear(),today().getMonth()+S.m,1),first=(base.getDay()+6)%7,start=addDays(base,-first);let g=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="dow">${x}</div>`).join('');
+      for(let i=0;i<42;i++){const dt=addDays(start,i),k=ymd(dt);const de=evs.filter(e=>e.date===k);g+=`<div class="mday ${dt.getMonth()!==base.getMonth()?'out':''} ${k===ymd(today())?'today':''}"><span class="n">${dt.getDate()}</span>${de.map(e=>`<button class="evp" data-ev="${e.id}">${e.e} ${e.time} ${esc(e.n)}</button>`).join('')}</div>`}
+      const up=evs.filter(e=>e.date>=ymd(today())).sort((a,b)=>a.date.localeCompare(b.date));
+      box.innerHTML=`<div class="row between" style="margin:8px 0 16px"><div class="row">${cats.map(c=>`<button class="chip ${S.cat===c?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="dtabs"><button class="${S.view==='month'?'on':''}" data-view="month">Month</button><button class="${S.view==='list'?'on':''}" data-view="list">List</button></div></div>
+      ${S.view==='month'?`<div class="card pad"><div class="row between" style="margin-bottom:10px"><button class="iconbtn" data-m="-1">‹</button><h3>${base.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</h3><button class="iconbtn" data-m="1">›</button></div><div class="mcal">${g}</div></div>`
+      :`<div style="display:grid;gap:10px">${up.map(e=>`<div class="card pad row" style="cursor:pointer" data-ev="${e.id}"><div style="width:64px;text-align:center;border-radius:12px;padding:8px;background:${grad(e.n)};color:#fff"><b style="font-family:Syne;font-size:22px;display:block">${pdate(e.date).getDate()}</b><small>${pdate(e.date).toLocaleDateString(undefined,{month:'short'})}</small></div><div class="grow"><span class="badge">${esc(e.cat)}</span><h3 style="margin:4px 0">${e.e} ${esc(e.n)}</h3><div class="small mute">${e.time} · ${esc(e.venue)} · ${this.left(d,e)} seats left</div></div><b>${e.p?money(e.p):'Free'}</b></div>`).join('')||'<div class="empty">No upcoming events.</div>'}</div>`}<div style="height:60px"></div>`;
+      $$('[data-cat]',box).forEach(b=>b.onclick=()=>{S.cat=b.dataset.cat;draw()});$$('[data-view]',box).forEach(b=>b.onclick=()=>{S.view=b.dataset.view;draw()});
+      $$('[data-m]',box).forEach(b=>b.onclick=()=>{S.m+=+b.dataset.m;draw()});$$('[data-ev]',box).forEach(b=>b.onclick=()=>open(s.evs[+b.dataset.ev]))};draw()},
+  admin(d,v){const s=st(d);adminGeneric(d,v,{bottom:`<div class="card pad" style="margin-top:14px"><b>➕ Add an event</b><div class="two" style="margin-top:10px"><input id="en" placeholder="Event name"><input id="ed" type="date" value="${ymd(addDays(today(),5))}"><input id="et" type="time" value="18:00"><input id="ev" placeholder="Venue"><input id="ep" type="number" placeholder="Price (0 = free)"><input id="ec" type="number" placeholder="Capacity" value="50"></div><button class="btn pri sm" id="eadd" style="margin-top:10px">Publish event</button></div>`,
+    bind:v=>{$('#eadd',v).onclick=()=>{const n=$('#en',v).value.trim();if(!n)return toast('Add an event name');s.evs.push({id:s.evs.length,n,e:'📌',date:$('#ed',v).value,time:$('#et',v).value,venue:$('#ev',v).value||'TBA',p:+$('#ep',v).value||0,cap:+$('#ec',v).value||50,cat:'Community',d:'New event added by admin.'});toast('Event published. See it on the customer site.')}}})}
+};
+/* ================= CMS ENGINES ================= */
+
+/* ---------- AI BLOG ---------- */
+let SAMPLE=null;
+(async()=>{try{if(window.claude?.use)SAMPLE=await claude.use('sample')}catch(e){}})();
+function offlineWrite(topic,tone,len){
+  const T=topic.trim()||'Building better software';const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+  const open={Friendly:`Let's talk about ${T.toLowerCase()}. If you've ever wondered where to start, you're in the right place.`,Professional:`${cap(T)} has become a priority for businesses that want to grow efficiently.`,Inspiring:`Every great achievement starts with a single step, and ${T.toLowerCase()} is no different.`}[tone];
+  const paras=[open,
+    `First, understand the problem you're solving. Talk to the people affected, write down the steps they repeat every day, and look for the moments where time or money is lost. Those moments are where ${T.toLowerCase()} creates the most value.`,
+    `Next, start small. Pick one process, improve it, and measure the result. A focused first version that people actually use beats a perfect plan that never ships.`,
+    `Technology should serve people, not the other way round. Choose tools your team can maintain: a clean PHP and MySQL stack, clear documentation, and regular backups go a long way.`,
+    `Finally, keep listening. Collect feedback, review the numbers monthly, and improve step by step. Small, consistent improvements compound into big results.`,
+    `Ready to get started with ${T.toLowerCase()}? Reach out and let's build something great together.`];
+  const n=len==='Short'?3:len==='Long'?6:4;return{title:cap(T)+': A Practical Guide for 2026',body:paras.slice(0,n-1).concat(paras[5]).join('\n\n'),tags:[T.split(' ')[0].toLowerCase(),'guide','tips','business'],excerpt:paras[1].slice(0,140)}}
+async function aiWrite(topic,tone,len,onText){
+  if(!SAMPLE)return{...offlineWrite(topic,tone,len),offline:true};
+  const words=len==='Short'?250:len==='Long'?700:450;
+  try{const r=await SAMPLE.json(`You are a blog writer. Write an original blog post about: "${topic}". Tone: ${tone}. About ${words} words, plain text paragraphs separated by blank lines (no markdown). Return JSON: {"title": string, "body": string, "tags": string[] (4 short lowercase tags), "excerpt": string (max 150 chars)}`,{modelTier:'quick'});
+    if(r&&r.title&&r.body)return r;throw new Error('bad')}catch(e){return{...offlineWrite(topic,tone,len),offline:true,err:e.code||''}}}
+ENG.blog={
+  label:'Comments',itemLabel:'Post',statuses:['Approved','Pending','Rejected'],
+  init(){return{posts:[
+    {id:1,title:'5 Signs Your Business Needs a Custom System',cat:'Business',tags:['systems','growth'],date:ymd(addDays(today(),-2)),views:842,body:'Spreadsheets are great until they are not. When your team spends hours copying data between files, when customers wait for answers you cannot find, or when nobody trusts the numbers, it is time for a system built around how you actually work.\n\nA custom system brings your data into one place, automates repetitive steps and gives you real-time reports. It grows with you instead of holding you back.\n\nStart with the process that hurts most, and fix it first.',ai:false},
+    {id:2,title:'How AI Is Changing Content Creation for Small Businesses',cat:'AI',tags:['ai','content','marketing'],date:ymd(addDays(today(),-5)),views:1290,body:'AI writing tools can draft blog posts, product descriptions and social captions in seconds. For small teams, that means more consistent publishing without hiring a full content department.\n\nThe secret is to use AI as a first draft, then add your own stories, local knowledge and voice. Readers can tell the difference.\n\nThis blog script has an AI assistant built in: give it a topic and tone, and it drafts a full post you can edit and publish.',ai:true},
+    {id:3,title:'PHP in 2026: Still Powering the Web',cat:'Development',tags:['php','web'],date:ymd(addDays(today(),-9)),views:530,body:'PHP 8 is fast, modern and runs on almost every host in the world. With typed properties, enums and JIT, it is a solid choice for business applications.\n\nPaired with MySQL, it powers everything from small blogs to large management systems, and hosting stays affordable.',ai:false}],
+    open:null}},
+  seed(d,s){[['Grace Mukamana','Very helpful, thank you! 🙏',1],['Eric Niyonzima','Can this blog script post to Facebook automatically?',2],['Divine Ingabire','Great article. Sharing with my team.',2],['Kevin Mugisha','PHP forever 💪',3]].forEach(([n,t,p],i)=>s.bookings.push({ref:'CM-'+(100+i),name:n,phone:phoneOf(n),item:s.posts.find(x=>x.id===p).title,post:p,details:t,total:0,date:ymd(addDays(today(),-i)),status:i===1?'Pending':'Approved',created:Date.now()-i*9e6}))},
+  site(d,box){const s=st(d);
+    const draw=()=>{
+      if(s.open){const p=s.posts.find(x=>x.id===s.open);const cm=s.bookings.filter(b=>b.post===p.id&&b.status==='Approved');
+        box.innerHTML=`<div class="article"><button class="btn ghost sm" id="back">← All posts</button><div style="height:180px;border-radius:18px;margin:16px 0;background:${grad(p.title)};display:grid;place-items:center;font-size:60px">${p.ai?'🤖':'📝'}</div>
+          <span class="badge">${esc(p.cat)}</span>${p.ai?' <span class="badge cms">✨ AI-assisted</span>':''}<h1>${esc(p.title)}</h1><div class="small mute">${fmtD(p.date)} · ${p.views} views · ${Math.max(1,Math.round(p.body.split(' ').length/200))} min read</div>
+          <div class="body" style="margin-top:20px">${esc(p.body)}</div><div class="row" style="margin-top:18px">${p.tags.map(t=>`<span class="chip">#${esc(t)}</span>`).join('')}</div>
+          <div class="card pad2" style="margin:28px 0 60px"><h3>Comments (${cm.length})</h3>${cm.map(c=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>${esc(c.name)}</b> <span class="small mute">${fmtD(c.date)}</span><p>${esc(c.details)}</p></div>`).join('')||'<p class="mute">Be the first to comment.</p>'}
+          <div class="fields" style="margin-top:14px"><div class="two"><input name="cname" placeholder="Your name"><input name="cphone" placeholder="Phone"></div><input name="cemail" type="hidden"><textarea id="ctext" placeholder="Write a comment…"></textarea><button class="btn pri" id="csend">Post comment</button><div class="small mute">Comments appear after moderation (approve them in Admin).</div></div></div></div>`;
+        $('#back',box).onclick=()=>{s.open=null;draw()};
+        $('#csend',box).onclick=()=>{const c=readCust(box);if(!c)return;const t=$('#ctext',box).value.trim();if(!t)return toast('Write a comment first');addBooking(d,{...c,item:p.title,post:p.id,details:t,total:0,date:ymd(today()),status:'Pending'});toast('Comment sent for moderation');draw()};return}
+      const cats=[...new Set(s.posts.map(p=>p.cat))];const [f,...rest]=s.posts;
+      box.innerHTML=`<div class="row" style="margin-bottom:16px">${cats.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>
+        ${f?`<div class="card post-card" data-p="${f.id}" style="display:grid;grid-template-columns:1fr 1.2fr;gap:20px;align-items:center"><div style="height:220px;border-radius:14px;background:${grad(f.title)};display:grid;place-items:center;font-size:70px">${f.ai?'🤖':'📝'}</div><div><span class="badge">Featured · ${esc(f.cat)}</span>${f.ai?' <span class="badge cms">✨ AI</span>':''}<h3 style="font-size:32px">${esc(f.title)}</h3><p class="mute">${esc(f.body.slice(0,180))}…</p><div class="small mute" style="margin-top:10px">${fmtD(f.date)} · Read more →</div></div></div>`:''}
+        <div class="lgrid" style="margin:16px 0 60px">${rest.map(p=>`<div class="card post-card" data-p="${p.id}"><span class="badge">${esc(p.cat)}</span>${p.ai?' <span class="badge cms">✨ AI</span>':''}<h3>${esc(p.title)}</h3><p class="mute small">${esc(p.body.slice(0,120))}…</p><div class="small mute" style="margin-top:8px">${fmtD(p.date)} · ${p.views} views</div></div>`).join('')}</div>`;
+      $$('[data-p]',box).forEach(b=>b.onclick=()=>{s.open=+b.dataset.p;const p=s.posts.find(x=>x.id===s.open);p.views++;draw();window.scrollTo(0,0)})};draw()},
+  admin(d,v){const s=st(d);let ed={title:'',body:'',cat:'AI',tags:''},busy=false;
+    const draw=()=>{v.innerHTML=`<div class="row between" style="margin-top:22px"><div><div class="eyebrow">Admin · ${esc(d.brand)}</div><h2 style="font-size:30px">Write & manage posts</h2></div><span class="demo-note">${SAMPLE?'✨ AI writer is live (powered by Claude)':'AI writer in offline demo mode. Live AI needs an API key in the PHP version.'}</span></div>
+      <div class="stats"><div class="card stat"><b>${s.posts.length}</b><span>Posts</span></div><div class="card stat"><b>${s.posts.reduce((a,p)=>a+p.views,0)}</b><span>Total views</span></div><div class="card stat"><b>${s.posts.filter(p=>p.ai).length}</b><span>AI-assisted posts</span></div><div class="card stat"><b>${s.bookings.filter(b=>b.status==='Pending').length}</b><span>Comments to moderate</span></div></div>
+      <div class="layout" style="padding-top:0;grid-template-columns:1fr 380px"><div class="card pad2 fields"><h3>✍️ Post editor</h3><input id="pt" placeholder="Post title" value="${esc(ed.title)}"><div class="two"><select id="pc">${['AI','Business','Development','Tutorial','News'].map(c=>`<option ${c===ed.cat?'selected':''}>${c}</option>`).join('')}</select><input id="pg" placeholder="Tags, comma separated" value="${esc(ed.tags)}"></div><textarea id="pb" rows="14" placeholder="Write your post, or let AI draft it →">${esc(ed.body)}</textarea><div class="row"><button class="btn pri" id="pub">Publish post</button><button class="btn ghost" id="clr">Clear</button></div></div>
+        <div class="aside"><div class="card pad2 fields ai"><h3>✨ AI Content Creator</h3><p class="small mute">Give a topic, and AI drafts the title, full post, tags and summary.</p><input id="at" placeholder="Topic, e.g. Why every school needs a management system"><div class="two"><select id="atone"><option>Professional</option><option>Friendly</option><option>Inspiring</option></select><select id="alen"><option>Short</option><option selected>Medium</option><option>Long</option></select></div><button class="btn pri" id="gen" ${busy?'disabled':''}>${busy?'✨ Writing…':'✨ Generate post'}</button><div class="small mute" id="amsg"></div></div></div></div>
+      <div class="card pad" style="margin-bottom:14px"><h3 style="margin-bottom:8px">All posts</h3><div class="tablewrap"><table><thead><tr><th>Title</th><th>Category</th><th>Views</th><th>Date</th><th></th></tr></thead><tbody>${s.posts.map(p=>`<tr><td><b>${esc(p.title)}</b>${p.ai?' <span class="badge cms">AI</span>':''}</td><td>${esc(p.cat)}</td><td>${p.views}</td><td>${fmtD(p.date)}</td><td><button class="btn ghost sm" data-del="${p.id}">Delete</button></td></tr>`).join('')}</tbody></table></div></div><div id="cm"></div>`;
+      const sync=()=>{ed={title:$('#pt',v).value,body:$('#pb',v).value,cat:$('#pc',v).value,tags:$('#pg',v).value}};
+      $('#gen',v).onclick=async()=>{sync();const t=$('#at',v).value.trim()||ed.title;if(!t)return toast('Type a topic first');const tone=$('#atone',v).value,len=$('#alen',v).value;busy=true;draw();
+        const r=await aiWrite(t,tone,len);busy=false;ed={...ed,title:r.title,body:r.body,tags:(r.tags||[]).join(', '),ai:true};draw();$('#amsg',v).textContent=r.offline?'Drafted with the offline demo writer.':'✓ Drafted by AI. Review, edit and publish.'};
+      $('#pub',v).onclick=()=>{sync();if(!ed.title.trim()||!ed.body.trim())return toast('Add a title and content');s.posts.unshift({id:Date.now(),title:ed.title.trim(),body:ed.body.trim(),cat:ed.cat,tags:ed.tags.split(',').map(x=>x.trim()).filter(Boolean),date:ymd(today()),views:0,ai:!!ed.ai});ed={title:'',body:'',cat:'AI',tags:''};toast('✓ Published! See it on the customer site.');draw()};
+      $('#clr',v).onclick=()=>{ed={title:'',body:'',cat:'AI',tags:''};draw()};
+      $$('[data-del]',v).forEach(b=>b.onclick=()=>{s.posts=s.posts.filter(p=>p.id!=b.dataset.del);toast('Post deleted');draw()});
+      const cm=document.createElement('div');$('#cm',v).replaceWith(cm);adminGeneric(d,cm,{label:'Comments'});
+    };draw()}
+};
+
+/* ---------- MENU MAKER ---------- */
+ENG.menu={
+  init(){return{name:'Café Kigali',sub:'Coffee · Brunch · Since 2019',theme:'classic',cats:[
+    {n:'Coffee',items:[{n:'Rwandan Espresso',d:'Single origin, Huye mountain',p:2.5,t:'⭐'},{n:'Cappuccino',d:'Fresh milk foam',p:3.2,t:''},{n:'Iced Latte',d:'With vanilla syrup',p:3.8,t:'🧊'}]},
+    {n:'Brunch',items:[{n:'Avocado Toast',d:'Sourdough, chili flakes, egg',p:6.5,t:'🌱'},{n:'Brochettes Platter',d:'Goat brochettes, fries, salad',p:9,t:'🔥'},{n:'Pancake Stack',d:'Honey, banana, berries',p:5.5,t:''}]},
+    {n:'Fresh Juices',items:[{n:'Passion Fruit',d:'Freshly squeezed',p:2.8,t:'🌱'},{n:'Tree Tomato',d:'Local favorite',p:2.8,t:'🌱'}]}]}},
+  site(d,box){const s=st(d);let c=0;const draw=()=>{const cat=s.cats[c]||s.cats[0];box.innerHTML=`<div class="layout"><div class="menu-page theme-${s.theme}"><h2>${esc(s.name)}</h2><p style="text-align:center;opacity:.7">${esc(s.sub)}</p>
+      <div class="row" style="justify-content:center;margin-top:18px">${s.cats.map((x,i)=>`<button class="chip ${i===c?'on':''}" data-c="${i}">${esc(x.n)}</button>`).join('')}</div>
+      ${cat?`<div class="menu-cat"><h3>${esc(cat.n)}</h3>${cat.items.map(it=>`<div class="mi"><div><b>${esc(it.n)}</b> ${it.t||''}<span class="d">${esc(it.d)}</span></div><span class="dots"></span><b>${money(it.p)}</b></div>`).join('')||'<p style="opacity:.6">No items yet.</p>'}</div>`:''}
+      <p style="text-align:center;margin-top:30px;font-size:12px;opacity:.6">⭐ Chef's pick · 🌱 Vegetarian · 🔥 Spicy · 🧊 Cold</p></div>
+      <div class="aside"><div class="card pad2" style="text-align:center"><h3>📱 Scan to view menu</h3><p class="small mute">Print this QR on tables. Guests see the menu on their phones, and price changes show up instantly.</p><div class="qr" id="mqr" style="margin:14px auto"></div><button class="btn ghost sm" id="toAdmin">✏️ Edit this menu</button></div></div></div>`;
+      qr($('#mqr',box),'Menu: '+s.name+' | '+s.cats.map(x=>x.n).join(', '));$$('[data-c]',box).forEach(b=>b.onclick=()=>{c=+b.dataset.c;draw()});$('#toAdmin',box).onclick=goAdmin};draw()},
+  admin(d,v){const s=st(d);const draw=()=>{v.innerHTML=`<div style="margin-top:22px"><div class="eyebrow">Menu builder</div><h2 style="font-size:30px">Design your menu</h2></div>
+    <div class="layout"><div style="display:grid;gap:14px"><div class="card pad2 fields"><h3>Restaurant</h3><div class="two"><input id="rn" value="${esc(s.name)}" placeholder="Restaurant name"><input id="rs" value="${esc(s.sub)}" placeholder="Tagline"></div><div class="row">${[['classic','📜 Classic'],['dark','🌙 Elegant dark'],['fresh','🥗 Fresh green']].map(([k,n])=>`<button class="chip ${s.theme===k?'on':''}" data-th="${k}">${n}</button>`).join('')}</div></div>
+      <div class="card pad2 fields"><h3>Add item</h3><div class="two"><select id="ic">${s.cats.map((x,i)=>`<option value="${i}">${esc(x.n)}</option>`).join('')}</select><input id="in" placeholder="Item name"></div><div class="two"><input id="id" placeholder="Description"><input id="ip" type="number" step="0.1" placeholder="Price"></div><div class="row">${['','⭐','🌱','🔥','🧊'].map(t=>`<label class="row small" style="display:flex;gap:4px"><input type="radio" name="itag" value="${t}" ${t===''?'checked':''} style="width:auto">${t||'none'}</label>`).join('')}</div><button class="btn pri" id="iadd">Add to menu</button>
+        <div class="row"><input id="cn" placeholder="New category, e.g. Desserts" style="flex:1"><button class="btn ghost" id="cadd">+ Category</button></div></div>
+      <div class="card pad2"><h3>Items</h3>${s.cats.map((x,ci)=>`<div style="margin-top:12px"><div class="row between"><b>${esc(x.n)}</b><button class="btn ghost sm" data-dc="${ci}">Delete category</button></div>${x.items.map((it,ii)=>`<div class="cart-item"><span>${esc(it.n)} ${it.t||''} <span class="mute small">${esc(it.d)}</span></span><span class="row"><input type="number" step="0.1" value="${it.p}" data-pr="${ci}-${ii}" style="width:80px;padding:6px"><button class="iconbtn" data-di="${ci}-${ii}" style="width:30px;height:30px">✕</button></span></div>`).join('')}</div>`).join('')}</div></div>
+      <div class="aside"><div class="card pad"><b>Live preview</b><div class="menu-page theme-${s.theme}" style="padding:20px;min-height:0;margin-top:10px;transform-origin:top"><h2 style="font-size:24px">${esc(s.name)}</h2>${s.cats.map(x=>`<div class="menu-cat" style="margin-top:12px"><h3 style="font-size:15px">${esc(x.n)}</h3>${x.items.map(it=>`<div class="mi" style="padding:3px 0;font-size:13px"><span>${esc(it.n)}</span><span class="dots"></span><b>${money(it.p)}</b></div>`).join('')}</div>`).join('')}</div><button class="btn pri block" style="margin-top:12px" id="view">View public menu →</button></div></div></div>`;
+    $('#rn',v).oninput=e=>s.name=e.target.value;$('#rs',v).oninput=e=>s.sub=e.target.value;$('#rn',v).onchange=$('#rs',v).onchange=draw;
+    $$('[data-th]',v).forEach(b=>b.onclick=()=>{s.theme=b.dataset.th;draw()});
+    $('#iadd',v).onclick=()=>{const n=$('#in',v).value.trim(),p=+$('#ip',v).value;if(!n||!p)return toast('Add item name and price');s.cats[+$('#ic',v).value].items.push({n,d:$('#id',v).value.trim(),p,t:$('[name=itag]:checked',v).value});toast('Item added');draw()};
+    $('#cadd',v).onclick=()=>{const n=$('#cn',v).value.trim();if(!n)return;s.cats.push({n,items:[]});draw()};
+    $$('[data-dc]',v).forEach(b=>b.onclick=()=>{s.cats.splice(+b.dataset.dc,1);draw()});
+    $$('[data-di]',v).forEach(b=>b.onclick=()=>{const[c,i]=b.dataset.di.split('-');s.cats[c].items.splice(i,1);draw()});
+    $$('[data-pr]',v).forEach(i=>i.onchange=()=>{const[c,j]=i.dataset.pr.split('-');s.cats[c].items[j].p=+i.value||0;toast('Price updated');draw()});
+    $('#view',v).onclick=()=>{TAB='site';renderDemo()}};draw()}
+};
+
+/* ---------- FOOD DELIVERY ---------- */
+ENG.food={
+  label:'Orders',itemLabel:'Restaurant',statuses:['Placed','Preparing','Out for delivery','Delivered','Cancelled'],
+  seed(d,s){for(let i=0;i<9;i++){const r=pick(d.restaurants);const its=[pick(r.menu),pick(r.menu)];const z=pick(d.zones);seedPeople(s,1,()=>({item:r.n,date:ymd(today()),time:m2t(600+Math.floor(rnd()*40)*15),details:its.map(x=>'1× '+x.n).join(', ')+' · '+z.n,rider:rnd()>.5?pick(d.riders):'',total:+(its.reduce((a,x)=>a+x.p,0)+z.fee).toFixed(2),status:pick(['Placed','Preparing','Out for delivery','Delivered','Delivered'])}))}},
+  site(d,box){const S={r:null,cart:{},zone:0};
+    const draw=()=>{
+      if(S.r===null){box.innerHTML=`<div class="row" style="margin:6px 0 16px">${[...new Set(d.restaurants.map(r=>r.cu))].map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div><div class="lgrid" style="margin-bottom:60px">${d.restaurants.map((r,i)=>`<div class="card lcard" data-r="${i}"><div class="ph" style="background:${grad(r.n)}">${r.e}${r.promo?`<span class="badge">${esc(r.promo)}</span>`:''}</div><div class="b"><b style="font-size:17px">${esc(r.n)}</b><div class="specs"><span>⭐ ${r.rt}</span><span>⏱ ${r.eta} min</span><span>${esc(r.cu)}</span></div></div></div>`).join('')}</div>`;
+        $$('[data-r]',box).forEach(b=>b.onclick=()=>{S.r=+b.dataset.r;S.cart={};draw();window.scrollTo(0,0)});return}
+      const r=d.restaurants[S.r],z=d.zones[S.zone];const items=Object.entries(S.cart).filter(x=>x[1]);const sub=items.reduce((a,[n,q])=>a+r.menu.find(m=>m.n===n).p*q,0);const total=sub?sub+z.fee:0;
+      box.innerHTML=`<div class="layout"><div><button class="btn ghost sm" id="back">← All restaurants</button><div class="card" style="margin:14px 0;overflow:hidden"><div style="height:140px;background:${grad(r.n)};display:grid;place-items:center;font-size:64px">${r.e}</div><div class="pad"><h2>${esc(r.n)}</h2><div class="specs"><span>⭐ ${r.rt}</span><span>⏱ ${r.eta} min</span><span>${esc(r.cu)}</span></div></div></div>
+        <div style="display:grid;gap:10px">${r.menu.map(m=>`<div class="card pad row"><span style="font-size:34px">${m.e}</span><div class="grow"><b>${esc(m.n)}</b><div class="small mute">${esc(m.d)}</div><b style="color:var(--acc)">${money(m.p)}</b></div>${S.cart[m.n]?qty(m.n,S.cart[m.n],0,20):`<button class="btn pri sm" data-add="${esc(m.n)}">+ Add</button>`}</div>`).join('')}</div></div>
+        <div class="aside"><div class="card sum"><h3>🛒 Your order</h3>${items.map(([n,q])=>`<div class="cart-item"><span>${q}× ${esc(n)}</span><b>${money(r.menu.find(m=>m.n===n).p*q)}</b></div>`).join('')||'<p class="mute small">Your cart is empty. Add something tasty!</p>'}
+          <label>Delivery area<select id="zone">${d.zones.map((x,i)=>`<option value="${i}" ${i===S.zone?'selected':''}>${esc(x.n)} (+${money(x.fee)})</option>`).join('')}</select></label>
+          <div class="line"><span>Subtotal</span><b>${money(sub)}</b></div><div class="line"><span>Delivery</span><b>${money(sub?z.fee:0)}</b></div><div class="total"><span>Total</span><span>${money(total)}</span></div>
+          ${custFields('<label>Delivery address<input name="addr" placeholder="Street, house number, landmark"></label>')}<label>Payment<select id="pay"><option>MTN MoMo</option><option>Airtel Money</option><option>Cash on delivery</option><option>Card</option></select></label><button class="btn pri block" id="book" ${sub?'':'disabled'}>Place order · ${money(total)} →</button></div></div></div>`;
+      $('#back',box).onclick=()=>{S.r=null;draw()};$('#zone',box).onchange=e=>{S.zone=+e.target.value;draw()};
+      $$('[data-add]',box).forEach(b=>b.onclick=()=>{S.cart[b.dataset.add]=1;draw()});bindQty(box,(k,v)=>{S.cart[k]=v;draw()});
+      $('#book',box).onclick=()=>{const c=readCust(box);if(!c)return;const addr=$('[name=addr]',box).value.trim();if(!addr)return toast('Please enter your delivery address');const now=new Date();
+        const b=addBooking(d,{...c,item:r.n,date:ymd(today()),time:pad(now.getHours())+':'+pad(now.getMinutes()),details:items.map(([n,q])=>q+'× '+n).join(', ')+' · '+z.n+' · '+addr+' · '+$('#pay',box).value,total:+total.toFixed(2),status:'Placed'});
+        const m=confirmModal(d,b,`<div class="card pad" style="margin-top:14px"><b>📍 Live order tracking</b><div class="stepper"><div class="on"></div><div></div><div></div><div></div></div><b id="trk">Order placed</b> <span class="small mute">· est. ${r.eta} min</span></div>`);
+        const steps=[['👨‍🍳 Restaurant is preparing your food','Preparing'],['🛵 '+pick(d.riders)+' is on the way','Out for delivery'],['✅ Delivered. Enjoy your meal!','Delivered']];let i=0;const tick=()=>{if(!document.body.contains(m))return;$('#trk',m).textContent=steps[i][0];$$('.stepper div',m).forEach((x,j)=>x.classList.toggle('on',j<=i+1));b.status=steps[i][1];i++;if(i<steps.length)setTimeout(tick,3000)};setTimeout(tick,2000);S.cart={}};
+    };draw()},
+  admin(d,v){adminGeneric(d,v,{extraTh:'<th>Rider</th>',extraTd:b=>`<td><select data-rd="${esc(b.ref)}"><option value="">—</option>${d.riders.map(x=>`<option ${x===b.rider?'selected':''}>${esc(x)}</option>`).join('')}</select></td>`,bind:(v,draw)=>$$('[data-rd]',v).forEach(s=>s.onchange=()=>{const b=st(d).bookings.find(x=>x.ref===s.dataset.rd);b.rider=s.value;if(s.value&&/placed|prepar/i.test(b.status))b.status='Out for delivery';toast('Rider assigned');draw()})})}
+};
+
+/* ---------- CATERING ---------- */
+ENG.catering={
+  label:'Quote requests',itemLabel:'Package',statuses:['New','Quoted','Confirmed','Completed','Cancelled'],
+  seed(d,s){for(let i=0;i<7;i++){const p=pick(d.packages),g=20+Math.floor(rnd()*20)*10,ev=pick(d.eventTypes);seedPeople(s,1,()=>({item:p.n,date:ymd(addDays(today(),3+Math.floor(rnd()*40))),time:pick(['12:00','18:00','19:00']),details:ev+' · '+g+' guests',total:p.pp*g,status:pick(['New','Quoted','Confirmed','Confirmed'])}))}},
+  site(d,box){const S={p:1,g:80,ev:d.eventTypes[0],ad:new Set(),date:ymd(addDays(today(),14)),time:'18:00'};
+    const draw=()=>{const p=d.packages[S.p];const staff=Math.ceil(S.g/d.guestsPerStaff);let lines=[[S.g+' guests × '+money(p.pp),S.g*p.pp],[staff+' service staff × '+money(d.staffRate),staff*d.staffRate]];
+      [...S.ad].forEach(n=>{const a=d.addons.find(x=>x.n===n);lines.push([n,a.per==='guest'?a.p*S.g:a.p])});const total=lines.reduce((a,x)=>a+x[1],0);
+      box.innerHTML=`<div class="layout"><div><div class="step card pad2"><h4><i>1</i>Your event</h4><div class="row">${d.eventTypes.map(e=>`<button class="chip ${S.ev===e?'on':''}" data-ev="${esc(e)}">${esc(e)}</button>`).join('')}</div>
+        <div class="two" style="margin-top:14px"><label>Event date<input type="date" id="dt" value="${S.date}" min="${ymd(addDays(today(),2))}"></label><label>Start time<input type="time" id="tm" value="${S.time}"></label></div>
+        <label style="margin-top:14px">Number of guests: <b style="color:var(--ink);font-size:18px">${S.g}</b><input type="range" id="g" min="10" max="500" step="10" value="${S.g}" style="padding:0"></label></div>
+        <div class="step"><h4><i>2</i>Choose a menu package</h4><div class="items">${d.packages.map((x,i)=>`<button class="item ${i===S.p?'on':''}" data-p="${i}"><div class="ph" style="background:${grad(x.n)}">${x.e}</div><b>${esc(x.n)}</b><small>${x.items.map(esc).join(' · ')}</small><span class="price">${money(x.pp)} <span class="mute small">/ guest</span></span></button>`).join('')}</div></div>
+        <div class="step"><h4><i>3</i>Add-ons</h4><div class="row">${d.addons.map(a=>`<button class="chip ${S.ad.has(a.n)?'on':''}" data-ad="${esc(a.n)}">${esc(a.n)} · ${money(a.p)}${a.per==='guest'?'/guest':''}</button>`).join('')}</div></div></div>
+        <div class="aside"><div class="card sum"><h3>Instant quote</h3><div class="line"><span>Event</span><b>${esc(S.ev)}</b></div><div class="line"><span>Package</span><b>${esc(p.n)}</b></div>${lines.map(([a,b])=>`<div class="line"><span>${esc(a)}</span><b>${money(b)}</b></div>`).join('')}
+          <div class="total"><span>Estimate</span><span>${money(total)}</span></div><div class="small mute">≈ ${money(total/S.g)} per guest · final quote within 24h</div>${custFields('<label>Venue / notes<textarea name="notes" rows="2" placeholder="Venue, dietary needs…"></textarea></label>')}<button class="btn pri block" id="book">Request this quote →</button></div></div></div>`;
+      $$('[data-ev]',box).forEach(b=>b.onclick=()=>{S.ev=b.dataset.ev;draw()});$$('[data-p]',box).forEach(b=>b.onclick=()=>{S.p=+b.dataset.p;draw()});
+      $$('[data-ad]',box).forEach(b=>b.onclick=()=>{const n=b.dataset.ad;S.ad.has(n)?S.ad.delete(n):S.ad.add(n);draw()});
+      $('#g',box).oninput=e=>{S.g=+e.target.value;draw()};$('#dt',box).onchange=e=>S.date=e.target.value;$('#tm',box).onchange=e=>S.time=e.target.value;
+      $('#book',box).onclick=()=>{const c=readCust(box);if(!c)return;const b=addBooking(d,{...c,item:p.n,date:S.date,time:S.time,details:[S.ev,S.g+' guests',...S.ad,$('[name=notes]',box).value.trim()].filter(Boolean).join(' · '),total,status:'New'});confirmModal(d,b)}};draw()}
+};
+
+/* ---------- LISTINGS: auto classifieds, property ---------- */
+ENG.listings={
+  label:'Enquiries',itemLabel:'Listing',statuses:['New','Contacted','Viewing booked','Closed'],
+  init(d){SEED=hash(d.id)+3;return{ads:d.gen()}},
+  seed(d,s){for(let i=0;i<6;i++){const a=pick(s.ads);seedPeople(s,1,()=>({item:a.title,ad:a.id,date:ymd(addDays(today(),-Math.floor(rnd()*4))),details:pick(['Is this still available?','Can I come see it this weekend?','What is your best price?','Does the price include fees?']),total:a.price,status:pick(['New','New','Contacted','Viewing booked'])}))}},
+  site(d,box){const s=st(d);const F={q:'',sort:'new'};d.filters.forEach(f=>F[f.k]='');
+    const open=a=>{const m=modal(`<div style="height:220px;border-radius:16px;background:${grad(a.title)};display:grid;place-items:center;font-size:90px">${a.e}</div><div class="row between" style="margin-top:14px"><div><h3 style="font-size:26px">${esc(a.title)}</h3><div class="mute">📍 ${esc(a.loc)}</div></div><div style="font-family:Syne;font-size:28px;color:var(--acc)">${money(a.price)}${a.per?'<span class="small mute">/'+a.per+'</span>':''}</div></div>
+      <div class="two" style="margin:14px 0">${d.spec(a).map(([k,v])=>`<div class="line card pad" style="padding:10px 12px"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div><p class="mute">${esc(a.desc)}</p>
+      <div class="card pad" style="margin-top:14px"><b>Contact the ${esc(d.sellerWord||'seller')}</b><div style="margin-top:10px">${custFields('<label>Message<textarea name="msg" rows="2">Hello, is this still available?</textarea></label>')}</div><div class="row" style="margin-top:10px"><button class="btn pri" id="enq">Send enquiry</button><a class="btn" style="background:#25D366;color:#fff" target="_blank" rel="noopener" href="https://wa.me/250791886292?text=${encodeURIComponent('Hi, I am interested in: '+a.title)}">WhatsApp</a></div></div>`,true);
+      $('#enq',m).onclick=()=>{const c=readCust(m);if(!c)return;addBooking(d,{...c,item:a.title,ad:a.id,date:ymd(today()),details:$('[name=msg]',m).value.trim(),total:a.price,status:'New'});m.remove();toast('✓ Enquiry sent! The '+(d.sellerWord||'seller')+' will contact you.')}};
+    const post=()=>{const m=modal(`<h3 style="font-size:24px">📢 ${esc(d.postWord||'Post an ad')}</h3><p class="mute small">Your ad goes live after admin approval.</p><div class="fields" style="margin-top:12px"><input id="nt" placeholder="Title, e.g. ${esc(d.example)}"><div class="two"><input id="np" type="number" placeholder="Price"><select id="nl">${d.locations.map(l=>`<option>${esc(l)}</option>`).join('')}</select></div>${d.filters.filter(f=>f.opts).map(f=>`<label>${esc(f.n)}<select data-nf="${f.k}">${f.opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select></label>`).join('')}<textarea id="nd" placeholder="Description"></textarea>${custFields()}<button class="btn pri" id="nsave">Submit for approval</button></div>`);
+      $('#nsave',m).onclick=()=>{const c=readCust(m);if(!c)return;const t=$('#nt',m).value.trim(),p=+$('#np',m).value;if(!t||!p)return toast('Add a title and price');const a={...d.blank(),id:Date.now(),title:t,price:p,loc:$('#nl',m).value,desc:$('#nd',m).value.trim()||'Posted by '+c.name,status:'Pending',feat:false,owner:c.name,date:ymd(today())};$$('[data-nf]',m).forEach(x=>a[x.dataset.nf]=x.value);s.ads.unshift(a);m.remove();toast('✓ Submitted! Approve it in the admin dashboard.')}};
+    const draw=()=>{let ads=s.ads.filter(a=>a.status==='Active');if(F.q)ads=ads.filter(a=>(a.title+a.loc).toLowerCase().includes(F.q));d.filters.forEach(f=>{if(F[f.k])ads=ads.filter(a=>f.test?f.test(a,F[f.k]):String(a[f.k])===F[f.k])});
+      ads.sort((a,b)=>(b.feat-a.feat)||(F.sort==='low'?a.price-b.price:F.sort==='high'?b.price-a.price:b.id-a.id));
+      box.innerHTML=`<div class="layout" style="grid-template-columns:270px 1fr"><div class="aside"><div class="card pad filters"><b>🔍 Filters</b><input id="fq" placeholder="Search…" value="${esc(F.q)}">${d.filters.map(f=>`<label>${esc(f.n)}<select data-f="${f.k}"><option value="">Any</option>${(f.fopts||f.opts).map(o=>`<option ${F[f.k]===String(o)?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`).join('')}<button class="btn ghost sm" id="fr">Clear filters</button></div><button class="btn pri block" id="post">📢 ${esc(d.postWord||'Post an ad')}</button></div>
+        <div><div class="row between" style="margin-bottom:12px"><b>${ads.length} result${ads.length===1?'':'s'}</b><select id="srt" style="width:auto"><option value="new" ${F.sort==='new'?'selected':''}>Newest</option><option value="low" ${F.sort==='low'?'selected':''}>Price: low → high</option><option value="high" ${F.sort==='high'?'selected':''}>Price: high → low</option></select></div>
+        <div class="lgrid" style="margin-bottom:60px">${ads.map(a=>`<div class="card lcard" data-a="${a.id}"><div class="ph" style="background:${grad(a.title)}">${a.e}${a.feat?'<span class="badge">★ Featured</span>':''}</div><div class="b"><span class="pr">${money(a.price)}${a.per?'<span class="small mute">/'+a.per+'</span>':''}</span><b>${esc(a.title)}</b><div class="specs">${d.chips(a).map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="small mute">📍 ${esc(a.loc)}</div></div></div>`).join('')||'<div class="empty card" style="grid-column:1/-1">No listings match. Try clearing filters.</div>'}</div></div></div>`;
+      const fq=$('#fq',box);fq.oninput=()=>{F.q=fq.value.toLowerCase();const p=fq.selectionStart;draw();const n=$('#fq',box);n.focus();n.setSelectionRange(p,p)};
+      $$('[data-f]',box).forEach(x=>x.onchange=()=>{F[x.dataset.f]=x.value;draw()});$('#srt',box).onchange=e=>{F.sort=e.target.value;draw()};
+      $('#fr',box).onclick=()=>{d.filters.forEach(f=>F[f.k]='');F.q='';draw()};$('#post',box).onclick=post;$$('[data-a]',box).forEach(b=>b.onclick=()=>open(s.ads.find(a=>a.id==b.dataset.a)))};draw()},
+  admin(d,v){const s=st(d);const top=document.createElement('div');const rest=document.createElement('div');v.innerHTML='';v.append(top,rest);
+    const drawTop=()=>{top.innerHTML=`<div style="margin-top:22px"><div class="eyebrow">Admin · ${esc(d.brand)}</div><h2 style="font-size:30px">Listings</h2></div><div class="stats"><div class="card stat"><b>${s.ads.filter(a=>a.status==='Active').length}</b><span>Active listings</span></div><div class="card stat"><b>${s.ads.filter(a=>a.status==='Pending').length}</b><span>Awaiting approval</span></div><div class="card stat"><b>${s.ads.filter(a=>a.feat).length}</b><span>Featured</span></div><div class="card stat"><b>${s.ads.filter(a=>a.status==='Sold').length}</b><span>${esc(d.soldWord||'Sold')}</span></div></div>
+      <div class="card pad"><div class="tablewrap"><table><thead><tr><th>Listing</th><th>Price</th><th>Location</th><th>Status</th><th>Featured</th><th></th></tr></thead><tbody>${s.ads.map(a=>`<tr><td>${a.e} <b>${esc(a.title)}</b>${a.owner?'<div class="small mute">by '+esc(a.owner)+'</div>':''}</td><td>${money(a.price)}</td><td>${esc(a.loc)}</td><td><span class="st ${stCls(a.status)}">${a.status}</span></td><td><button class="btn ghost sm" data-ft="${a.id}">${a.feat?'★ Yes':'☆ No'}</button></td><td class="row">${a.status==='Pending'?`<button class="btn pri sm" data-ap="${a.id}">Approve</button><button class="btn ghost sm" data-rj="${a.id}">Reject</button>`:a.status==='Active'?`<button class="btn ghost sm" data-sd="${a.id}">Mark ${esc(d.soldWord||'sold')}</button>`:''}</td></tr>`).join('')}</tbody></table></div></div><div style="height:22px"></div>`;
+      const act=(k,fn)=>$$('[data-'+k+']',top).forEach(b=>b.onclick=()=>{const a=s.ads.find(x=>x.id==b.dataset[k]);fn(a);drawTop()});
+      act('ft',a=>{a.feat=!a.feat;toast(a.feat?'Featured':'Unfeatured')});act('ap',a=>{a.status='Active';toast('✓ Approved, now live')});act('rj',a=>{a.status='Rejected';toast('Rejected')});act('sd',a=>{a.status='Sold';toast('Marked as '+(d.soldWord||'sold'))})};
+    drawTop();adminGeneric(d,rest,{label:'Enquiries'})}
+};
+/* ================= THE 28 DEMOS (from my notes) ================= */
+const KGL=[{n:'Kigali Airport (KGL)',x:78,y:40},{n:'Kigali City Tower',x:44,y:28},{n:'Kimihurura',x:58,y:24},{n:'Nyarutarama',x:64,y:12},{n:'Kacyiru',x:50,y:16},{n:'Nyamirambo',x:24,y:42},{n:'Kicukiro',x:60,y:50},{n:'Remera / Amahoro Stadium',x:68,y:32},{n:'Gisozi',x:36,y:8},{n:'Kanombe',x:84,y:52}];
+const DRV=['Jean Bosco','Alice M.','Emmanuel K.','Claudine U.','Patrick N.','Innocent H.'];
+const DEMOS=[
+/* ---------- 21 BOOKING SCRIPTS ---------- */
+{id:'event-ticketing',cat:'book',emoji:'🎫',name:'Event Ticketing System',tag:'Sell tickets in tiers with QR check-in at the door.',engine:'seats',mode:'tiers',prefix:'TKT',brand:'Rwanda Live Events',brandTag:'Tickets',brandSub:'Concerts, conferences and festivals in Kigali.',okTitle:'Tickets confirmed! 🎉',
+ shows:[{n:'Kigali Jazz Night',e:'🎷',off:6,time:'19:00',venue:'Kigali Convention Centre',d:'An evening of live jazz with local and international artists.',tiers:[{n:'Regular',p:15,qty:400,d:'Standing'},{n:'VIP',p:45,qty:120,d:'Seated + 1 drink'},{n:'VVIP Table (6)',p:300,qty:12,d:'Private table, bottle service'}]},
+  {n:'Tech Summit Africa 2026',e:'💻',off:12,time:'08:30',venue:'Marriott Hotel Kigali',d:'Two days of talks on AI, fintech and startups.',tiers:[{n:'Student',p:10,qty:150,d:'Valid student ID'},{n:'Standard',p:60,qty:300,d:'All talks + lunch'},{n:'Business',p:150,qty:60,d:'Networking dinner'}]},
+  {n:'Comedy Knights Special',e:'😂',off:3,time:'20:00',venue:'Camp Kigali',d:'Rwanda’s funniest stand-up comedians, live.',tiers:[{n:'Regular',p:8,qty:300},{n:'VIP',p:20,qty:80}]}]},
+{id:'service-booking',cat:'book',emoji:'🛎️',name:'Service Booking Script',tag:'Customers book services and pick their favorite staff.',engine:'slots',mode:'single',prefix:'SRV',brand:'Glow Beauty Salon',brandTag:'Book an appointment',brandSub:'Hair, nails and spa in Kimihurura.',resLabel:'Choose a service',resWord:'Service',staffLabel:'Stylist',open:[8,19],step:30,closed:[0],notes:'Notes for your stylist',
+ resources:[{n:'Haircut & Styling',e:'💇🏾‍♀️',p:15,dur:60,d:'Wash, cut and blow-dry',staff:['Aline','Diane','Josiane']},{n:'Braids',e:'🧶',p:35,dur:180,d:'Box braids or cornrows',staff:['Aline','Josiane']},{n:'Manicure & Pedicure',e:'💅🏾',p:20,dur:90,d:'Gel polish included',staff:['Grace','Diane']},{n:'Full Body Massage',e:'💆🏾',p:40,dur:60,d:'Relaxing aromatherapy',staff:['Grace']}]},
+{id:'class-scheduling',cat:'book',emoji:'🧘',name:'Class Scheduling System',tag:'Timetable of classes with spots left and capacity limits.',engine:'slots',mode:'class',prefix:'CLS',brand:'FitLife Studio',brandTag:'Class timetable',brandSub:'Yoga, HIIT, dance and spin. Reserve your spot.',resLabel:'Choose a class',resWord:'Class',closed:[],
+ resources:[{n:'Sunrise Yoga',e:'🧘🏾',p:8,cap:12,times:['06:30','18:30'],days:[1,3,5,6],d:'All levels · 60 min · Coach Ange'},{n:'HIIT Burn',e:'🔥',p:10,cap:15,times:['07:00','17:30'],days:[1,2,3,4,5],d:'High intensity · 45 min · Coach Eric'},{n:'Afro Dance',e:'💃🏾',p:7,cap:20,times:['18:00'],days:[2,4,6],d:'Fun cardio · 60 min'},{n:'Spin Class',e:'🚴🏾',p:9,cap:10,times:['06:00','19:00'],days:[1,3,5],d:'10 bikes · 45 min'}]},
+{id:'limo-booking',cat:'book',emoji:'🚘',name:'Limo Booking System',tag:'Chauffeur reservations: point-to-point or by the hour.',engine:'ride',mode:'limo',prefix:'LMO',brand:'Prestige Limousines',brandTag:'Chauffeur service',brandSub:'Weddings, VIP transfers and corporate travel.',places:KGL,drivers:DRV,
+ vehicles:[{n:'Executive Sedan',e:'🚙',seats:3,base:25,km:2.2,min:35,hr:30,d:'Mercedes E-Class'},{n:'Luxury SUV',e:'🚐',seats:6,base:35,km:2.8,min:45,hr:45,d:'Toyota Land Cruiser V8'},{n:'Stretch Limousine',e:'🚘',seats:8,base:80,km:4,min:120,hr:95,d:'Lincoln stretch, champagne bar'}]},
+{id:'taxi-booking',cat:'book',emoji:'🚕',name:'Taxi Booking Script',tag:'Instant ride requests with fare estimates and live tracking.',engine:'ride',mode:'taxi',prefix:'TXI',brand:'Yego Ride Kigali',brandTag:'Ride now',brandSub:'Safe, affordable rides across Kigali, 24/7.',places:KGL,drivers:DRV,
+ vehicles:[{n:'Moto',e:'🏍️',seats:1,base:0.5,km:0.3,min:1,d:'Fastest in traffic'},{n:'Economy',e:'🚗',seats:4,base:1.5,km:0.7,min:3,d:'Affordable everyday rides'},{n:'Comfort',e:'🚙',seats:4,base:2.5,km:1,min:5,d:'Newer cars, extra legroom'},{n:'XL Van',e:'🚐',seats:7,base:4,km:1.4,min:8,d:'Groups & luggage'}]},
+{id:'availability-calendar',cat:'book',emoji:'📅',name:'Availability Booking Calendar',tag:'Show free and booked dates and take booking requests.',engine:'range',unit:'night',prefix:'AVL',brand:'Lake Kivu Villas',brandTag:'Check availability',brandSub:'Lakeside holiday homes in Rubavu.',itemWord:'a villa',itemWord2:'Villa',startWord:'Check-in',endWord:'Check-out',guests:true,approval:true,cta:'Request booking',
+ items:[{n:'Sunset Villa',e:'🌅',p:140,cap:6,f:['3 bedrooms','Private beach','Kayaks']},{n:'Garden Cottage',e:'🏡',p:75,cap:3,f:['1 bedroom','Garden','BBQ']},{n:'Hilltop Lodge',e:'⛰️',p:110,cap:4,f:['2 bedrooms','Lake view','Hot tub']}],extras:[{n:'Airport pickup',p:60,per:'once'},{n:'Breakfast',p:15,per:'unit'},{n:'Boat tour',p:45,per:'once'}]},
+{id:'time-slots',cat:'book',emoji:'⏱️',name:'Time Slots Booking Calendar',tag:'Fixed-length time slots that fill up as people book.',engine:'slots',mode:'single',prefix:'TSL',brand:'Pixel Photo Studio',brandTag:'Book a session',brandSub:'Studio photography and video in Kacyiru.',resLabel:'Choose a session',resWord:'Session',open:[9,18],step:60,closed:[0],
+ resources:[{n:'Passport Photos',e:'📸',p:5,dur:30,d:'4 prints + digital'},{n:'Portrait Session',e:'🧑🏾',p:40,dur:60,d:'10 edited photos'},{n:'Family Shoot',e:'👨‍👩‍👧',p:70,dur:120,d:'Up to 8 people'},{n:'Product Photography',e:'📦',p:55,dur:60,d:'Up to 15 products'}]},
+{id:'car-rental',cat:'book',emoji:'🚗',name:'Car Rental Script',tag:'Fleet, pick-up/return dates, extras and locations.',engine:'range',unit:'day',prefix:'CAR',brand:'Thousand Hills Car Hire',brandTag:'Rent a car',brandSub:'Self-drive and with-driver rentals across Rwanda.',itemWord:'a car',itemWord2:'Car',startWord:'Pick-up',endWord:'Return',rangeWord:'Rental dates',locations:['Kigali Airport (KGL)','Kigali City Centre','Musanze','Rubavu'],locLabel:'Pick-up location',
+ items:[{n:'Toyota RAV4',e:'🚙',p:55,cap:5,f:['Automatic','4x4','A/C']},{n:'Toyota Land Cruiser',e:'🚐',p:110,cap:7,f:['Safari ready','Roof tent option']},{n:'Hyundai i10',e:'🚗',p:30,cap:4,f:['Manual','Fuel saver']},{n:'Toyota Coaster Bus',e:'🚌',p:150,cap:29,f:['With driver','Groups']}],
+ extras:[{n:'Professional driver',p:25,per:'unit'},{n:'Child seat',p:5,per:'unit'},{n:'Full insurance',p:12,per:'unit'},{n:'GPS',p:3,per:'unit'}]},
+{id:'appointment-scheduler',cat:'book',emoji:'🩺',name:'Appointment Scheduler',tag:'Patients pick a doctor, date and time. Reminders follow.',engine:'slots',mode:'single',prefix:'APT',brand:'Kigali Family Clinic',brandTag:'Book an appointment',brandSub:'General practice, dental and pediatrics.',resLabel:'Choose a department',resWord:'Department',staffLabel:'Doctor',open:[8,17],step:30,closed:[0],notes:'Reason for visit',
+ resources:[{n:'General Consultation',e:'🩺',p:20,dur:30,d:'Check-ups & illness',staff:['Dr. Mugabo','Dr. Uwera']},{n:'Dental Check-up',e:'🦷',p:30,dur:30,d:'Cleaning & exam',staff:['Dr. Habineza']},{n:'Pediatrics',e:'👶🏾',p:25,dur:30,d:'Children 0-16',staff:['Dr. Ingabire','Dr. Uwera']},{n:'Lab Tests',e:'🧪',p:15,dur:30,d:'Blood & urine tests'}]},
+{id:'event-calendar',cat:'book',emoji:'🗓️',name:'Event Booking Calendar',tag:'Public month calendar of events with online registration.',engine:'events',prefix:'EVT',brand:'Kigali Community Hub',brandTag:'What’s on',brandSub:'Workshops, meetups and community events.',
+ events:[{n:'Startup Pitch Night',e:'🚀',off:2,time:'18:00',venue:'Kigali Innovation City',p:0,cap:80,cat:'Business',d:'Watch 8 startups pitch to investors.'},{n:'Photography Workshop',e:'📷',off:4,time:'10:00',venue:'Hub Room A',p:15,cap:20,cat:'Workshop',d:'Learn manual mode, composition and editing.'},{n:'Umuganda Clean-up',e:'🌿',off:9,time:'08:00',venue:'Kimironko Market',p:0,cap:200,cat:'Community',d:'Monthly community work. Gloves provided.'},{n:'Women in Tech Meetup',e:'👩🏾‍💻',off:11,time:'17:30',venue:'Hub Main Hall',p:0,cap:100,cat:'Business',d:'Talks and networking.'},{n:'Cooking Class: Rwandan Dishes',e:'🍲',off:15,time:'14:00',venue:'Hub Kitchen',p:20,cap:12,cat:'Workshop',d:'Cook isombe, brochettes and more.'},{n:'Kids Coding Camp',e:'🧒🏾',off:19,time:'09:00',venue:'Hub Lab',p:10,cap:25,cat:'Workshop',d:'Scratch & robotics for ages 8-14.'},{n:'Live Music Friday',e:'🎸',off:6,time:'19:30',venue:'Hub Terrace',p:5,cap:150,cat:'Entertainment',d:'Acoustic sets from local bands.'},{n:'Yoga in the Park',e:'🧘🏾',off:24,time:'07:00',venue:'Nyandungu Eco-Park',p:0,cap:60,cat:'Community',d:'Bring your own mat.'}]},
+{id:'hotel-booking',cat:'book',emoji:'🏨',name:'Hotel Booking System',tag:'Room types, live availability, guests and extras.',engine:'range',unit:'night',prefix:'HTL',brand:'Kigali Grand Hotel',brandTag:'Book your stay',brandSub:'Five-star comfort in the heart of Kigali.',itemWord:'a room',itemWord2:'Room',startWord:'Check-in',endWord:'Check-out',guests:true,
+ items:[{n:'Standard Room',e:'🛏️',p:85,cap:2,f:['Queen bed','City view','Wi-Fi']},{n:'Deluxe King',e:'👑',p:130,cap:2,f:['King bed','Balcony','Minibar']},{n:'Family Suite',e:'👨‍👩‍👧‍👦',p:210,cap:5,f:['2 bedrooms','Lounge','Kitchenette']},{n:'Presidential Suite',e:'💎',p:450,cap:4,f:['Panoramic view','Butler','Jacuzzi']}],
+ extras:[{n:'Breakfast buffet',p:18,per:'unit'},{n:'Airport transfer',p:35,per:'once'},{n:'Late checkout',p:30,per:'once'},{n:'Spa package',p:60,per:'once'}]},
+{id:'ticket-booking',cat:'book',emoji:'🎟️',name:'Ticket Booking Script',tag:'Seat selection for boats, tours and attractions.',engine:'seats',mode:'map',prefix:'TRP',brand:'Kivu Boat Tours',brandTag:'Book a boat trip',brandSub:'Daily boat trips on Lake Kivu.',showLabel:'Choose a trip',front:'BOW · FRONT OF BOAT',layout:{rows:6,cols:8,aisles:[4],vip:[0],vipMult:1.5},vipName:'Front deck',fill:25,
+ shows:[{n:'Gisenyi → Kibuye',e:'⛴️',p:18,d:'3 h scenic cruise',times:['08:00','13:00']},{n:'Napoleon Island Tour',e:'🦇',p:25,d:'Bat island + coffee farm',times:['09:00','14:30']},{n:'Sunset Cruise',e:'🌅',p:30,d:'2 h with drinks',times:['17:00']}]},
+{id:'car-park',cat:'book',emoji:'🅿️',name:'Car Park Booking System',tag:'Reserve parking by the hour, with live spaces left per zone.',engine:'slots',mode:'park',prefix:'PRK',brand:'CityPark Kigali',brandTag:'Reserve parking',brandSub:'Secure parking in the city centre, with no more circling.',resLabel:'Choose a parking zone',resWord:'Zone',open:[6,22],step:60,closed:[],
+ resources:[{n:'Zone A · Covered',e:'🅰️',p:1.5,cap:3,d:'Basement · CCTV'},{n:'Zone B · Open air',e:'🅱️',p:0.8,cap:5,d:'Street level'},{n:'EV Charging Bays',e:'⚡',p:2.5,cap:2,d:'Charging included'},{n:'VIP Valet',e:'🎩',p:5,cap:2,d:'We park for you'}]},
+{id:'restaurant-booking',cat:'book',emoji:'🍽️',name:'Restaurant Booking System',tag:'Pick a table on the floor plan for your party size.',engine:'tables',prefix:'RST',brand:'Heaven Restaurant',brandTag:'Reserve a table',brandSub:'Fine dining with a view in Kiyovu.',times:['12:00','13:00','18:30','19:30','20:30'],closed:[1],maxParty:10,deposit:5,
+ labels:[{t:'🪟 Window',x:3,y:4},{t:'🌿 Garden terrace',x:60,y:4},{t:'🍷 Bar',x:3,y:86},{t:'🚪 Entrance',x:80,y:90}],
+ tables:[{id:'W1',seats:2,x:5,y:14,w:11,h:15,shape:'round',zone:'Window'},{id:'W2',seats:2,x:5,y:36,w:11,h:15,shape:'round',zone:'Window'},{id:'W3',seats:4,x:5,y:58,w:14,h:18,shape:'rect',zone:'Window'},{id:'C1',seats:4,x:28,y:18,w:14,h:18,shape:'rect',zone:'Centre'},{id:'C2',seats:6,x:28,y:48,w:18,h:20,shape:'rect',zone:'Centre'},{id:'C3',seats:2,x:48,y:22,w:10,h:14,shape:'round',zone:'Centre'},{id:'G1',seats:4,x:62,y:14,w:13,h:18,shape:'round',zone:'Garden'},{id:'G2',seats:8,x:78,y:14,w:18,h:24,shape:'rect',zone:'Garden'},{id:'G3',seats:4,x:64,y:46,w:13,h:18,shape:'round',zone:'Garden'},{id:'G4',seats:10,x:76,y:50,w:20,h:26,shape:'rect',zone:'Garden'},{id:'B1',seats:2,x:24,y:80,w:10,h:13,shape:'round',zone:'Bar'}]},
+{id:'bus-reservation',cat:'book',emoji:'🚌',name:'Bus Reservation System',tag:'Routes, departure times and a real bus seat map.',engine:'seats',mode:'map',prefix:'BUS',brand:'Volcano Express',brandTag:'Book bus tickets',brandSub:'Daily coaches from Kigali to every province.',showLabel:'Choose a route',front:'DRIVER',layout:{rows:11,cols:4,aisles:[2]},fill:35,maxSeats:6,
+ shows:[{n:'Kigali → Musanze',e:'🌋',p:4,d:'2 h · Nyabugogo terminal',times:['06:00','08:00','11:00','15:00','18:00']},{n:'Kigali → Huye',e:'🎓',p:5,d:'3 h · via Muhanga',times:['06:30','09:30','13:30','17:00']},{n:'Kigali → Rubavu',e:'🏖️',p:6,d:'3.5 h · Lake Kivu',times:['07:00','10:00','14:00']},{n:'Kigali → Kampala',e:'🇺🇬',p:20,d:'9 h · international',times:['05:00','20:00']}]},
+{id:'shuttle-booking',cat:'book',emoji:'🚐',name:'Shuttle Booking Software',tag:'Airport and hotel shuttles, shared or private.',engine:'ride',mode:'shuttle',prefix:'SHT',brand:'KGL Airport Shuttle',brandTag:'Airport transfers',brandSub:'Shared and private shuttles to every hotel in Kigali.',places:KGL,drivers:DRV,
+ vehicles:[{n:'Shared Shuttle',e:'🚐',seats:14,base:10,km:0.9,min:15,seat:6,d:'Leaves every 30 min'},{n:'Private Minivan',e:'🚙',seats:6,base:15,km:1.2,min:20,seat:12,d:'Door-to-door'},{n:'Private Coaster',e:'🚌',seats:25,base:40,km:2,min:60,seat:20,d:'Groups & conferences'}]},
+{id:'night-club',cat:'book',emoji:'🪩',name:'Night Club Booking Software',tag:'VIP tables, bottle packages and guest lists.',engine:'tables',prefix:'NCL',brand:'Pulse Lounge Kigali',brandTag:'VIP reservations',brandSub:'Friday & Saturday nights · Doors 22:00.',times:['22:00'],nightly:true,closed:[0,1,2,3],maxParty:12,guestList:true,okTitle:'VIP table reserved! 🥂',
+ labels:[{t:'🎧 DJ booth',x:42,y:4},{t:'💃 Dance floor',x:40,y:42},{t:'🍸 Main bar',x:3,y:88}],
+ tables:[{id:'V1',seats:6,x:4,y:8,w:16,h:20,shape:'rect',zone:'VIP Balcony'},{id:'V2',seats:6,x:4,y:34,w:16,h:20,shape:'rect',zone:'VIP Balcony'},{id:'V3',seats:10,x:4,y:60,w:18,h:22,shape:'rect',zone:'VIP Balcony'},{id:'D1',seats:4,x:30,y:20,w:11,h:15,shape:'round',zone:'Dance floor'},{id:'D2',seats:4,x:60,y:20,w:11,h:15,shape:'round',zone:'Dance floor'},{id:'D3',seats:4,x:30,y:62,w:11,h:15,shape:'round',zone:'Dance floor'},{id:'D4',seats:4,x:60,y:62,w:11,h:15,shape:'round',zone:'Dance floor'},{id:'S1',seats:8,x:80,y:10,w:16,h:22,shape:'rect',zone:'Skybox'},{id:'S2',seats:12,x:80,y:42,w:16,h:30,shape:'rect',zone:'Skybox'}],
+ packages:[{n:'Silver',p:150,d:'1 premium vodka + mixers'},{n:'Gold',p:300,d:'2 bottles + champagne + shisha'},{n:'Platinum',p:600,d:'4 bottles, champagne parade, host'}]},
+{id:'shared-asset',cat:'book',emoji:'🧰',name:'Shared Asset Booking System',tag:'Book shared company assets. Requests need approval.',engine:'slots',mode:'single',approval:true,prefix:'AST',brand:'Inzozi Tech Ltd · Internal',brandTag:'Book company equipment',brandSub:'Projectors, cars, cameras and labs, for staff only.',resLabel:'Choose an asset',resWord:'Asset',open:[8,18],step:60,closed:[0,6],notes:'Purpose / project',cta:'Send request',
+ resources:[{n:'Company Car · RAV4',e:'🚙',p:0,dur:240,d:'Half-day blocks · fuel card included'},{n:'4K Projector',e:'📽️',p:0,dur:120,d:'With HDMI & clicker'},{n:'Sony A7 Camera Kit',e:'🎥',p:0,dur:180,d:'2 lenses, tripod, mic'},{n:'Innovation Lab',e:'🧪',p:0,dur:120,d:'3D printer, 12 seats'}]},
+{id:'cleaning-business',cat:'book',emoji:'🧽',name:'Cleaning Business Software',tag:'Instant quotes by rooms + extras, then book a time.',engine:'slots',mode:'quote',prefix:'CLN',brand:'Sparkle Clean Rwanda',brandTag:'Instant quote & booking',brandSub:'Trusted home and office cleaners.',resLabel:'Type of cleaning',resWord:'Cleaning',open:[8,17],step:120,closed:[0],notes:'Address & access notes',cta:'Book cleaning',
+ resources:[{n:'Standard Clean',e:'🧹',p:15,dur:120,d:'Dusting, floors, kitchen'},{n:'Deep Clean',e:'🧽',p:30,dur:240,d:'Inside cupboards, walls'},{n:'Move-in / Move-out',e:'📦',p:45,dur:240,d:'Empty home, top to bottom'},{n:'Office Clean',e:'🏢',p:25,dur:120,d:'Desks, toilets, kitchen'}],
+ quote:{fields:[{k:'bed',n:'Bedrooms',p:8,max:8,def:2},{k:'bath',n:'Bathrooms',p:6,max:6,def:1}],extras:[{n:'Inside fridge',p:8},{n:'Inside oven',p:10},{n:'Windows',p:12},{n:'Laundry & ironing',p:10}]}},
+{id:'cinema-booking',cat:'book',emoji:'🎬',name:'Cinema Booking System',tag:'Movies, showtimes, interactive seat map and e-tickets.',engine:'seats',mode:'map',prefix:'CIN',brand:'Century Cinema Kigali',brandTag:'Now showing',brandSub:'Kigali Heights · 3 screens · Dolby sound.',showLabel:'Choose a movie',front:'SCREEN',layout:{rows:9,cols:14,aisles:[3,11],vip:[7,8],vipMult:1.6},vipName:'Premium recliner',fill:32,
+ shows:[{n:'The Last Kingdom of Ruganzu',e:'👑',p:7,d:'Action · 2h 10m · PG-13',times:['14:00','17:30','21:00']},{n:'Galaxy Runners 3',e:'🚀',p:8,d:'Sci-fi · 2h 25m · 3D',times:['13:00','16:30','20:00']},{n:'Love in Kigali',e:'💕',p:6,d:'Romance · 1h 50m',times:['15:00','19:00']},{n:'Little Lion Cub',e:'🦁',p:5,d:'Animation · 1h 35m · Family',times:['10:30','12:30','15:30']}]},
+{id:'meeting-room',cat:'book',emoji:'🏢',name:'Meeting Room Booking System',tag:'Reserve rooms by capacity and equipment, without double-booking.',engine:'slots',mode:'single',prefix:'MTG',brand:'Norrsken House Kigali',brandTag:'Book a meeting room',brandSub:'Rooms for 4 to 40 people, by the hour.',resLabel:'Choose a room',resWord:'Room',open:[8,20],step:30,closed:[0],notes:'Meeting title / equipment needed',
+ resources:[{n:'Focus Pod',e:'🎧',p:10,dur:60,d:'4 people · TV screen'},{n:'Akagera Room',e:'🦒',p:25,dur:60,d:'10 people · Projector · Whiteboard'},{n:'Nyungwe Boardroom',e:'🌳',p:45,dur:120,d:'16 people · Video conferencing'},{n:'Event Hall',e:'🎤',p:120,dur:240,d:'40 people · Sound system · Stage'}]},
+
+/* ---------- 7 CONTENT MANAGEMENT SCRIPTS ---------- */
+{id:'ai-blog',cat:'cms',emoji:'🤖',name:'PHP Blog Script with AI Content Creation',tag:'Blog CMS where AI drafts posts, titles and tags for you.',engine:'blog',brand:'TechTalk Rwanda',brandTag:'Blog',brandSub:'Ideas on technology, business and building in Africa.'},
+{id:'menu-maker',cat:'cms',emoji:'📋',name:'Restaurant Menu Maker',tag:'Build beautiful digital menus with themes and a QR code.',engine:'menu',brand:'Café Kigali',brandTag:'Digital menu',brandSub:'Scan the QR on your table to see the menu.'},
+{id:'food-delivery',cat:'cms',emoji:'🛵',name:'Food Delivery Script',tag:'Restaurants, cart, checkout, riders and live order tracking.',engine:'food',prefix:'ORD',brand:'Kigali Eats',brandTag:'Order food online',brandSub:'Your favorite restaurants, delivered in 30 minutes.',okTitle:'Order placed! 🍔',
+ zones:[{n:'Kimihurura',fee:1},{n:'Nyarutarama',fee:1.5},{n:'Kicukiro',fee:2},{n:'Nyamirambo',fee:2},{n:'Remera',fee:1.5}],riders:['Moise','Fabrice','Clarisse','Didier'],
+ restaurants:[{n:'Brochette House',e:'🍢',cu:'Rwandan',rt:4.8,eta:30,promo:'Free delivery',menu:[{n:'Goat Brochettes (5)',e:'🍢',p:6,d:'With grilled plantain'},{n:'Isombe & Rice',e:'🥬',p:4.5,d:'Cassava leaves, peanut sauce'},{n:'Tilapia Grill',e:'🐟',p:9,d:'Whole fish, chips, salad'},{n:'Fanta Citron',e:'🥤',p:1,d:'Chilled'}]},
+  {n:'Pizza Napoli',e:'🍕',cu:'Italian',rt:4.6,eta:35,menu:[{n:'Margherita',e:'🍕',p:8,d:'Tomato, mozzarella, basil'},{n:'Pepperoni',e:'🍕',p:10,d:'Spicy salami'},{n:'Garlic Bread',e:'🥖',p:3,d:'With cheese'},{n:'Tiramisu',e:'🍰',p:4,d:'Homemade'}]},
+  {n:'Burger Spot',e:'🍔',cu:'Fast food',rt:4.5,eta:25,promo:'-20% today',menu:[{n:'Classic Beef Burger',e:'🍔',p:6.5,d:'Cheddar, pickles'},{n:'Chicken Wings (8)',e:'🍗',p:7,d:'BBQ or hot'},{n:'Loaded Fries',e:'🍟',p:3.5,d:'Cheese & bacon'},{n:'Milkshake',e:'🥤',p:3,d:'Vanilla / chocolate'}]},
+  {n:'Spice of India',e:'🍛',cu:'Indian',rt:4.7,eta:40,menu:[{n:'Butter Chicken',e:'🍛',p:9,d:'With naan'},{n:'Veg Biryani',e:'🍚',p:7,d:'Fragrant basmati'},{n:'Samosas (4)',e:'🥟',p:3,d:'Beef or veg'},{n:'Mango Lassi',e:'🥭',p:2.5,d:'Fresh'}]}]},
+{id:'equipment-rental',cat:'cms',emoji:'🏗️',name:'Equipment Rental Script',tag:'Rent tools and machinery by the day with deposits.',engine:'range',unit:'day',prefix:'EQP',brand:'BuildPro Equipment Hire',brandTag:'Hire equipment',brandSub:'Construction, events and gardening equipment.',itemWord:'equipment',itemWord2:'Equipment',startWord:'Hire from',endWord:'Return',rangeWord:'Hire period',sumWord:'hire',locations:['Delivery to site','Pick up at Gikondo depot'],locLabel:'Delivery',
+ items:[{n:'Concrete Mixer',e:'🌀',p:25,cap:1,f:['350 L','Petrol']},{n:'Mini Excavator',e:'🚜',p:180,cap:1,f:['1.8 t','With operator +$50']},{n:'Scaffolding Set',e:'🏗️',p:40,cap:1,f:['6 m tower','Wheels']},{n:'Generator 10 kVA',e:'🔌',p:35,cap:1,f:['Diesel','Silent']},{n:'Event Tent 10×20 m',e:'⛺',p:90,cap:1,f:['200 guests','Setup included']},{n:'Pressure Washer',e:'💦',p:15,cap:1,f:['2500 PSI']}],
+ extras:[{n:'Refundable deposit',p:100,per:'once'},{n:'Delivery & pickup',p:30,per:'once'},{n:'Damage waiver',p:5,per:'unit'},{n:'Operator',p:50,per:'unit'}]},
+{id:'catering',cat:'cms',emoji:'🥂',name:'Catering System',tag:'Event packages, guest count, add-ons and instant quotes.',engine:'catering',prefix:'CAT',brand:'Royal Feast Catering',brandTag:'Get an instant quote',brandSub:'Weddings, corporate events and parties, from 10 to 1,000 guests.',okTitle:'Quote request sent!',guestsPerStaff:25,staffRate:20,
+ eventTypes:['Wedding','Corporate','Birthday','Graduation','Funeral / Ikiriyo','Conference'],
+ packages:[{n:'Classic Buffet',e:'🍛',pp:9,items:['Rice & pilau','Beef stew','Chicken','Salads','Fruit']},{n:'Premium Buffet',e:'🍗',pp:15,items:['3 meats','Brochettes','Fish','Salad bar','Desserts']},{n:'Royal Banquet',e:'👑',pp:25,items:['Served 3 courses','Live grill','Champagne toast','Wedding cake']},{n:'Cocktail & Canapés',e:'🍸',pp:12,items:['10 canapés','Mocktails','Coffee bar']}],
+ addons:[{n:'Soft drinks',p:1.5,per:'guest'},{n:'Wedding cake',p:180,per:'event'},{n:'Decor & tableware',p:3,per:'guest'},{n:'Coffee & tea station',p:120,per:'event'},{n:'Live grill chef',p:250,per:'event'}]},
+{id:'auto-classifieds',cat:'cms',emoji:'🚙',name:'Auto Classifieds Script',tag:'Buy & sell cars with filters, featured ads and approvals.',engine:'listings',brand:'MotoMarket Rwanda',brandTag:'Cars for sale',brandSub:'Thousands of new & used cars from dealers and owners.',postWord:'Sell your car',example:'2018 Toyota RAV4',sellerWord:'seller',soldWord:'sold',
+ locations:['Kigali','Musanze','Huye','Rubavu','Rwamagana'],
+ filters:[{k:'make',n:'Make',opts:['Toyota','Suzuki','Hyundai','Mercedes-Benz','Volkswagen','Nissan']},{k:'fuel',n:'Fuel',opts:['Petrol','Diesel','Hybrid','Electric']},{k:'gear',n:'Transmission',opts:['Automatic','Manual']},{k:'price',n:'Max price',fopts:['5000','10000','20000','40000'],test:(a,v)=>a.price<=+v}],
+ gen(){const M={Toyota:['RAV4','Land Cruiser','Corolla','Hilux','Vitz'],Suzuki:['Swift','Jimny','Vitara'],Hyundai:['Tucson','Santa Fe','i10'],'Mercedes-Benz':['C200','GLE'],Volkswagen:['Polo','Tiguan'],Nissan:['X-Trail','Navara']};const o=[];
+  for(let i=0;i<16;i++){const make=pick(Object.keys(M)),model=pick(M[make]),yr=2010+Math.floor(rnd()*15);const fuel=model==='Polo'&&rnd()>.5?'Electric':pick(['Petrol','Petrol','Diesel','Hybrid']);
+   o.push({id:i+1,e:/Land|Hilux|Navara|Tucson|Santa|GLE|Tiguan|X-Trail|RAV4|Jimny|Vitara/.test(model)?'🚙':'🚗',title:yr+' '+make+' '+model,make,model,year:yr,fuel,gear:rnd()>.3?'Automatic':'Manual',km:Math.round((2026-yr)*12000*(.6+rnd()*.8)),price:Math.round((4000+rnd()*38000)/100)*100,loc:pick(['Kigali','Kigali','Musanze','Huye','Rubavu']),desc:'Well maintained, full service history, accident free. Inspection welcome.',status:i===15?'Pending':'Active',feat:i<3,date:ymd(today())})}return o},
+ blank:()=>({e:'🚗',make:'Toyota',year:2020,fuel:'Petrol',gear:'Automatic',km:0}),chips:a=>[a.year,a.km.toLocaleString()+' km',a.fuel,a.gear],spec:a=>[['Make',a.make],['Year',a.year],['Mileage',(a.km||0).toLocaleString()+' km'],['Fuel',a.fuel],['Transmission',a.gear],['Location',a.loc]]},
+{id:'property-listing',cat:'cms',emoji:'🏠',name:'Property Listing Script',tag:'Houses & apartments for sale or rent, with agents and enquiries.',engine:'listings',brand:'Imari Properties',brandTag:'Find your next home',brandSub:'Houses, apartments and plots across Rwanda.',postWord:'List a property',example:'4-bedroom house in Kibagabaga',sellerWord:'agent',soldWord:'sold / let',
+ locations:['Nyarutarama','Kibagabaga','Kimihurura','Kicukiro','Gacuriro','Rebero','Musanze'],
+ filters:[{k:'deal',n:'For',opts:['Sale','Rent']},{k:'type',n:'Type',opts:['House','Apartment','Villa','Plot']},{k:'beds',n:'Min bedrooms',fopts:['1','2','3','4','5'],test:(a,v)=>a.beds>=+v},{k:'loc',n:'Area',opts:['Nyarutarama','Kibagabaga','Kimihurura','Kicukiro','Gacuriro','Rebero','Musanze']}],
+ gen(){const o=[];for(let i=0;i<15;i++){const type=pick(['House','House','Apartment','Villa','Plot']),deal=type==='Plot'?'Sale':pick(['Sale','Rent']),beds=type==='Plot'?0:type==='Apartment'?1+Math.floor(rnd()*3):3+Math.floor(rnd()*4),loc=pick(['Nyarutarama','Kibagabaga','Kimihurura','Kicukiro','Gacuriro','Rebero','Musanze']);
+  const price=deal==='Rent'?Math.round((400+rnd()*2600)/50)*50:Math.round((40000+rnd()*600000)/1000)*1000;
+  o.push({id:i+1,e:{House:'🏡',Apartment:'🏢',Villa:'🏰',Plot:'🌳'}[type],title:(beds?beds+'-bed ':'')+type.toLowerCase()+' in '+loc,type,deal,beds,baths:beds?Math.max(1,beds-1):0,size:type==='Plot'?Math.round(300+rnd()*900):Math.round(60+beds*45+rnd()*80),price,per:deal==='Rent'?'month':'',loc,desc:'Modern finishes, secure compound, close to schools and shops. Viewing by appointment.',status:i===14?'Pending':'Active',feat:i<2,date:ymd(today())})}return o},
+ blank:()=>({e:'🏡',type:'House',deal:'Sale',beds:3,baths:2,size:200,per:''}),chips:a=>[a.deal==='Rent'?'For rent':'For sale',a.beds?a.beds+' bd':'',a.baths?a.baths+' ba':'',a.size+' m²'].filter(Boolean),spec:a=>[['Type',a.type],['For',a.deal],['Bedrooms',a.beds||'—'],['Bathrooms',a.baths||'—'],['Size',a.size+' m²'],['Area',a.loc]]}
+];
+/* ================= START ================= */
+(()=>{const root=document.documentElement,tb=$('#themeBtn');try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(e){}
+  const ic=()=>tb.textContent=root.dataset.theme==='light'?'☾':'☀';ic();tb.onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';ic();try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+  $('#yr').textContent=new Date().getFullYear();
+  if(window.claude?.use||/claude/.test(location.hostname))$('#portfolioLink').href='https://claude.ai/artifact/3iDJsTdh1nAvz8jPTdc5Dw';
+  route();})();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+portal/config.php
+
+# Portal installation state and local databases
+portal/data/*
+!portal/data/.htaccess
+!portal/data/.gitkeep
+*.sqlite
+*.sqlite3
+
+# Uploaded media (keep the upload rules and directory placeholder)
+portal/uploads/*
+!portal/uploads/.htaccess
+!portal/uploads/.gitkeep
+
+# Logs, caches, and temporary files
+*.log
+*.tmp
+*.cache
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
