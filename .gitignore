@@ -27,3 +27,6 @@ Thumbs.db
 Desktop.ini
 .vscode/
 .idea/
+
+# Node tooling (npm run dev / tunnel)
+node_modules/
